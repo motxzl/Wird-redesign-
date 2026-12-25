@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <title>WIRD — Your Daily Islamic Companion</title>
+    <link rel="canonical" href="https://prayer-times-pi.vercel.app/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="title" content="WIRD — Your Daily Islamic Companion">
+    <meta name="description" content="WIRD — accurate prayer times, Qibla direction, prayer reminders, Hijri calendar and daily worship tools.">
+    <meta name="theme-color" content="#101b2c">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="author" content="motxzl">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="WIRD">
+    <meta property="og:title" content="WIRD | Prayer, Quran & Daily Worship">
+    <meta property="og:description" content="Accurate prayer times, live countdowns, Qibla direction and thoughtful daily worship tools — all in one place.">
+    <meta property="og:url" content="https://prayer-times-pi.vercel.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WIRD">
+    <meta property="og:image" content="https://prayertimes-public.vercel.app/share-preview.jpg?v=8">
+    <meta property="og:image:secure_url" content="https://prayertimes-public.vercel.app/share-preview.jpg?v=8">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="256">
+    <meta property="og:image:height" content="256">
+    <meta property="og:image:alt" content="WIRD — accurate prayer times and daily worship tools">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="WIRD | Prayer, Quran & Daily Worship">
+    <meta name="twitter:description" content="Accurate prayer times, live countdowns, Qibla direction and thoughtful daily worship tools.">
+    <meta name="twitter:image" content="https://prayertimes-public.vercel.app/share-preview.jpg?v=8">
+    <link rel="manifest" href="manifest.json?v=6">
+    <link rel="icon" type="image/svg+xml" href="favicon-v2.svg?v=1">
+    <link rel="shortcut icon" type="image/svg+xml" href="favicon-v2.svg?v=1">
+    <link rel="apple-touch-icon" href="icons/app-icon.svg?v=7">
+
+    <!-- Custom Styles (all local, no external hosts) -->
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="redesign.css?v=15">
+<link rel="stylesheet" href="features.css">
+<link rel="stylesheet" href="wird-quran.css?v=3">
+<style id="pt-countdown-theme-fix">
+:root{--pt-sky-tint:color-mix(in srgb,var(--pt-accent) 24%,transparent)}
+#countdown-section.pt-next-prayer-card{background:radial-gradient(ellipse at 78% 12%,var(--pt-sky-tint),transparent 46%),linear-gradient(128deg,var(--pt-panel),var(--pt-card) 58%,var(--pt-page-2))!important;color:var(--pt-ink)!important;border-color:var(--pt-line)!important}
+#countdown-section[data-day-phase="morning"],#countdown-section[data-day-phase="day"],#countdown-section[data-day-phase="sunset"],#countdown-section[data-day-phase="night"]{background:radial-gradient(ellipse at 78% 12%,var(--pt-sky-tint),transparent 46%),linear-gradient(128deg,var(--pt-panel),var(--pt-card) 58%,var(--pt-page-2))!important}
+.pt-sky-visual{color:var(--pt-accent)!important;isolation:isolate}
+.pt-sky-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 16px 28px color-mix(in srgb,var(--pt-accent) 18%,transparent))}
+.pt-scene-sun,.pt-scene-moon{filter:drop-shadow(0 0 18px currentColor);transition:opacity .55s ease,transform .55s ease;transform-origin:center}
+.pt-scene-sun{opacity:0;transform:translateY(12px) scale(.88)}.pt-scene-moon{opacity:1;transform:translateY(0) scale(1)}
+.pt-scene-stars{opacity:.7;transition:opacity .4s ease}
+#sky-visual[data-phase="morning"] .pt-scene-sun,#sky-visual[data-phase="day"] .pt-scene-sun,#sky-visual[data-phase="sunset"] .pt-scene-sun{opacity:1;transform:translateY(0) scale(1)}
+#sky-visual[data-phase="morning"] .pt-scene-moon,#sky-visual[data-phase="day"] .pt-scene-moon,#sky-visual[data-phase="sunset"] .pt-scene-moon{opacity:0;transform:translateY(-10px) scale(.8)}
+#sky-visual[data-phase="morning"] .pt-scene-stars,#sky-visual[data-phase="day"] .pt-scene-stars{opacity:0}
+#sky-visual[data-phase="sunset"] .pt-scene-stars{opacity:.22}
+#cycle-visual{display:inline-block;width:15px;height:15px;position:relative;border-radius:50%;background:var(--pt-accent);box-shadow:0 0 13px color-mix(in srgb,var(--pt-accent) 48%,transparent)}
+#day-cycle[data-cycle="night"] #cycle-visual{background:transparent;box-shadow:inset -5px -2px 0 0 var(--pt-accent)}
+#day-cycle[data-cycle="day"] #cycle-visual{background:var(--pt-accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--pt-accent) 14%,transparent),0 0 14px color-mix(in srgb,var(--pt-accent) 45%,transparent)}
+@media(max-width:680px){#countdown-section .pt-sky-visual{width:138px!important;height:130px!important;opacity:.85!important}}
+@media(prefers-reduced-motion:reduce){.pt-scene-sun,.pt-scene-moon,.pt-scene-stars{transition:none}}
+
+/* Theme-reactive Next Prayer card: every surface and accent follows the selected palette. */
+#countdown-section.pt-next-prayer-card{
+  --pt-countdown-glow:color-mix(in srgb,var(--pt-accent) 28%,transparent);
+  --pt-countdown-edge:color-mix(in srgb,var(--pt-accent) 42%,var(--pt-line));
+  background:
+    radial-gradient(ellipse at 82% 16%,var(--pt-countdown-glow),transparent 48%),
+    radial-gradient(ellipse at 8% 100%,color-mix(in srgb,var(--pt-accent) 11%,transparent),transparent 46%),
+    linear-gradient(132deg,var(--pt-page) 0%,var(--pt-panel) 52%,var(--pt-card) 100%)!important;
+  border:1px solid var(--pt-countdown-edge)!important;
+  color:var(--pt-ink)!important;
+  box-shadow:0 26px 70px var(--pt-shadow),inset 0 1px rgba(255,255,255,.09)!important;
+  transition:background .65s ease,border-color .45s ease,box-shadow .45s ease!important;
+}
+#countdown-section.pt-next-prayer-card:before{
+  border-color:color-mix(in srgb,var(--pt-accent) 36%,transparent)!important;
+  box-shadow:0 0 0 34px color-mix(in srgb,var(--pt-accent) 5%,transparent),0 0 0 76px color-mix(in srgb,var(--pt-accent) 3%,transparent),0 0 100px color-mix(in srgb,var(--pt-accent) 13%,transparent)!important;
+}
+#countdown-section.pt-next-prayer-card:after{
+  background:radial-gradient(ellipse at 78% 22%,color-mix(in srgb,var(--pt-accent) 19%,transparent),transparent 48%),linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--pt-page) 32%,transparent))!important;
+}
+#countdown-section .pt-countdown-kicker,
+#countdown-section .pt-countdown-label,
+#countdown-section .pt-time-unit small{color:var(--pt-muted-ink)!important}
+#countdown-section .pt-live-dot{background:var(--pt-accent)!important;box-shadow:0 0 13px color-mix(in srgb,var(--pt-accent) 72%,transparent)!important}
+#countdown-section .pt-next-prayer-name{color:var(--pt-accent)!important;text-shadow:0 8px 30px color-mix(in srgb,var(--pt-accent) 15%,transparent)!important}
+#countdown-section .pt-next-prayer-time{color:var(--pt-ink-2)!important}
+#countdown-section .pt-countdown-units>i{color:var(--pt-accent)!important}
+#countdown-section .pt-time-unit b{color:var(--pt-ink)!important;text-shadow:0 5px 26px color-mix(in srgb,var(--pt-accent) 13%,transparent)!important}
+#countdown-section .pt-cycle-pill{
+  color:var(--pt-ink-2)!important;
+  background:color-mix(in srgb,var(--pt-accent) 10%,var(--pt-panel))!important;
+  border-color:color-mix(in srgb,var(--pt-accent) 30%,var(--pt-line))!important;
+}
+#countdown-section .pt-sky-visual{color:var(--pt-accent)!important}
+#countdown-section .pt-scene-sun,
+#countdown-section .pt-scene-moon{fill:var(--pt-accent-2)!important}
+#countdown-section .pt-scene-stars{fill:var(--pt-accent-2)!important}
+#countdown-section[data-day-phase="morning"],
+#countdown-section[data-day-phase="day"],
+#countdown-section[data-day-phase="sunset"],
+#countdown-section[data-day-phase="night"]{
+  background:
+    radial-gradient(ellipse at 82% 16%,color-mix(in srgb,var(--pt-accent) 30%,transparent),transparent 48%),
+    radial-gradient(ellipse at 8% 100%,color-mix(in srgb,var(--pt-accent) 10%,transparent),transparent 46%),
+    linear-gradient(132deg,var(--pt-page) 0%,var(--pt-panel) 52%,var(--pt-card) 100%)!important;
+}
+@media(prefers-reduced-motion:reduce){#countdown-section.pt-next-prayer-card{transition:none!important}}
+
+
+/* Final palette lock: no fixed blue hero or fixed-color wallpaper in any theme. */
+html[data-theme],body[data-theme]{background-color:var(--pt-page)!important}
+body[data-theme]{
+ background:
+ radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--pt-accent) 24%,transparent),transparent 38%),
+ radial-gradient(ellipse at 92% 30%,color-mix(in srgb,var(--pt-accent-2) 18%,transparent),transparent 40%),
+ radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--pt-panel-2) 65%,transparent),transparent 52%),
+ linear-gradient(140deg,var(--pt-page),var(--pt-page-2) 55%,var(--pt-page)) fixed!important;
+}
+#countdown-section.pt-next-prayer-card,
+#countdown-section.pt-next-prayer-card[data-day-phase]{
+ background:
+ radial-gradient(ellipse at 78% 16%,color-mix(in srgb,var(--pt-accent) 34%,transparent),transparent 46%),
+ radial-gradient(ellipse at 10% 95%,color-mix(in srgb,var(--pt-accent-2) 20%,transparent),transparent 48%),
+ linear-gradient(125deg,var(--pt-page-2),var(--pt-panel-2) 52%,var(--pt-card))!important;
+ border-color:color-mix(in srgb,var(--pt-accent) 42%,var(--pt-line))!important;
+}
+#countdown-section.pt-next-prayer-card .pt-sky-glow{
+ background:radial-gradient(circle,color-mix(in srgb,var(--pt-accent) 34%,transparent),color-mix(in srgb,var(--pt-accent-2) 10%,transparent) 52%,transparent 72%)!important;
+}
+
+</style>
+<link rel="stylesheet" href="fonts.css" media="print" onload="this.media='all'">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<noscript><link rel="stylesheet" href="fonts.css"></noscript>
+    <link rel="stylesheet" href="polish.css?v=4">
+<link rel="stylesheet" href="./design.css">
+</head>
+<body class="dark bg-gradient-to-br from-islamic-dark via-slate-900 to-islamic-dark min-h-screen text-white font-sans transition-all duration-500">
+    <!-- Loading Screen -->
+    <div id="loading" class="fixed inset-0 bg-gradient-to-br from-islamic-dark via-slate-900 to-islamic-dark flex items-center justify-center z-50">
+        <div class="text-center animate-fade-in">
+            <div class="relative mb-6">
+                <div class="animate-spin rounded-full h-20 w-20 border-4 border-islamic-green/20 border-t-islamic-green mx-auto"></div>
+                <div class="absolute inset-0 rounded-full border-4 border-transparent border-t-emerald-400/60 animate-pulse-slow"></div>
+            </div>
+            <div class="animate-slide-up">
+                <i class="fas fa-mosque text-4xl text-islamic-green mb-4"></i>
+                <p class="text-islamic-green text-xl font-semibold font-arabic">Loading Prayer Times...</p>
+                <p class="text-slate-400 text-sm mt-2">جاري تحميل أوقات الصلاة</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="home-page">
+    <!-- Main Container -->
+    <div class="container mx-auto max-w-4xl px-4 py-8 opacity-0 transition-opacity duration-500" id="main-content">
+        <!-- Header -->
+        <header id="home-section" class="scroll-mt-24 mb-5 animate-fade-in">
+            <div class="home-brand-bar">
+                <div class="home-brand-identity">
+                    <div class="logo-mark home-logo-mark">
+                        <img src="favicon-v2.svg?v=1" alt="WIRD logo" class="app-logo-image h-10 w-10 object-contain">
+                    </div>
+                    <div class="hero-brand-copy">
+                        <h1 class="home-brand-title">WIRD</h1>
+                        <p class="home-brand-subtitle font-arabic">أوقات الصلاة</p>
+                    </div>
+                </div>
+                <button type="button" id="side-menu-open" class="side-menu-trigger home-menu-trigger" aria-label="Open navigation menu" aria-controls="side-menu" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" class="side-menu-trigger-icon"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg>
+                </button>
+            </div>
+
+            <!-- Next Prayer Countdown -->
+            <section id="countdown-section" class="pt-next-prayer-card" aria-label="Next prayer countdown">
+                <div class="pt-countdown-content">
+                    <div class="pt-countdown-kicker"><span class="pt-live-dot"></span><span>UP NEXT</span><span class="pt-countdown-location" id="countdown-location"></span></div>
+                    <p id="next-prayer-name" class="pt-next-prayer-name">Loading prayer…</p>
+                    <p id="next-prayer-time" class="pt-next-prayer-time">Time loading…</p>
+                    <div class="pt-countdown-label">TIME REMAINING</div>
+                    <div id="countdown" class="pt-countdown-units" role="timer" aria-live="off">
+                        <span class="pt-time-unit"><b data-countdown-unit="hours">00</b><small>HOURS</small></span>
+                        <i>:</i>
+                        <span class="pt-time-unit"><b data-countdown-unit="minutes">00</b><small>MINUTES</small></span>
+                        <i>:</i>
+                        <span class="pt-time-unit"><b data-countdown-unit="seconds">00</b><small>SECONDS</small></span>
+                    </div>
+                    <div class="pt-cycle-pill" id="day-cycle" data-cycle="night"><span id="cycle-visual" aria-hidden="true"></span><span id="day-cycle-label">Night</span></div>
+                </div>
+                <div class="pt-sky-visual" id="sky-visual" data-phase="night" aria-hidden="true">
+                    <div class="pt-sky-glow"></div>
+                    <svg class="pt-sky-art" viewBox="0 0 420 300" role="presentation">
+                        <defs><linearGradient id="pt-horizon-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".20"/><stop offset="1" stop-color="currentColor" stop-opacity=".015"/></linearGradient><mask id="pt-moon-cut"><rect width="420" height="300" fill="white"/><circle cx="270" cy="88" r="35" fill="black"/><circle cx="286" cy="73" r="35" fill="white"/></mask></defs>
+                        <g class="pt-scene-stars" fill="currentColor"><circle cx="70" cy="72" r="2"/><circle cx="122" cy="42" r="1.5"/><circle cx="338" cy="55" r="2"/><circle cx="365" cy="118" r="1.4"/><circle cx="205" cy="28" r="1.3"/></g>
+                        <circle class="pt-scene-sun" cx="285" cy="91" r="34" fill="currentColor"/>
+                        <circle class="pt-scene-moon" cx="270" cy="88" r="35" fill="currentColor" mask="url(#pt-moon-cut)"/>
+                        <path d="M0 214 C72 178 112 190 170 211 S278 242 420 184 V300 H0Z" fill="url(#pt-horizon-fill)"/>
+                        <path d="M0 240 C90 208 135 228 206 244 S330 256 420 222" fill="none" stroke="currentColor" stroke-opacity=".26" stroke-width="1.5"/>
+                        <path d="M0 270 C85 248 140 260 210 270 S335 283 420 255" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="1"/>
+                    </svg>
+                </div>
+            </section>
+        </header>
+
+        <!-- Date Display -->
+        <div class="wird-dates bg-white/5 backdrop-blur-xl rounded-3xl p-6 mb-8 border border-white/10 shadow-2xl animate-fade-in">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="text-center md:text-left mb-4 md:mb-0">
+                    <p class="text-sm text-slate-400 mb-1">Gregorian Date</p>
+                    <p class="text-lg font-semibold text-islamic-green font-arabic" id="gregorian-date">Loading date...</p>
+                    <p class="text-sm text-slate-400 mt-2">Hijri Date</p>
+                    <p class="text-xl font-bold text-emerald-300 font-arabic" id="hijri-date">Loading Hijri date...</p>
+                </div>
+                <div class="text-center md:text-right">
+                    <p class="text-sm text-slate-400 mb-1">Current Time</p>
+                    <p class="text-3xl md:text-4xl font-mono font-bold text-white" id="current-time">--:--</p>
+                    <div class="flex items-center justify-center mt-2">
+                        <i class="fas fa-clock text-islamic-green mr-2"></i>
+                        <span class="text-xs text-slate-400">Live</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Location Selector -->
+        <div class="bg-white/5 backdrop-blur-xl rounded-3xl p-6 mb-6 border border-white/10 shadow-2xl animate-fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-semibold flex items-center font-arabic">
+                    <i class="fas fa-map-marker-alt text-islamic-green mr-3 text-2xl"></i>
+                    Location Settings
+                </h2>
+                <button id="location-toggle" class="text-sm bg-islamic-green/20 hover:bg-islamic-green/30 px-4 py-2 rounded-xl transition-all duration-300 hover:scale-105 border border-islamic-green/30">
+                    <i class="fas fa-cog mr-2"></i>Configure
+                </button>
+            </div>
+
+            <div id="location-display" class="text-center">
+                <p class="text-slate-300 mb-2 font-arabic">Current Location</p>
+                <p class="text-xl font-bold text-islamic-green font-arabic" id="current-location">Loading...</p>
+                <button id="retry-button" class="mt-3 text-sm bg-red-500/20 hover:bg-red-500/30 text-red-300 px-4 py-2 rounded-xl transition-all duration-300 hover:scale-105 border border-red-500/30 hidden">
+                    <i class="fas fa-redo mr-2"></i>Retry Detection
+                </button>
+            </div>
+
+            <!-- Location Settings (Hidden by default) -->
+            <div id="location-settings" class="hidden mt-4 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">Country</label>
+                    <select id="country-input" class="w-full bg-slate-800/50 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-islamic-green">
+                        <option value="">Select a country...</option>
+                        <option value="Afghanistan">Afghanistan</option>
+                        <option value="Albania">Albania</option>
+                        <option value="Algeria">Algeria</option>
+                        <option value="Argentina">Argentina</option>
+                        <option value="Australia">Australia</option>
+                        <option value="Austria">Austria</option>
+                        <option value="Bahrain">Bahrain</option>
+                        <option value="Bangladesh">Bangladesh</option>
+                        <option value="Belgium">Belgium</option>
+                        <option value="Brazil">Brazil</option>
+                        <option value="Bulgaria">Bulgaria</option>
+                        <option value="Canada">Canada</option>
+                        <option value="Chile">Chile</option>
+                        <option value="China">China</option>
+                        <option value="Colombia">Colombia</option>
+                        <option value="Croatia">Croatia</option>
+                        <option value="Czech Republic">Czech Republic</option>
+                        <option value="Denmark">Denmark</option>
+                        <option value="Egypt">Egypt</option>
+                        <option value="Finland">Finland</option>
+                        <option value="France">France</option>
+                        <option value="Germany">Germany</option>
+                        <option value="Greece">Greece</option>
+                        <option value="Hungary">Hungary</option>
+                        <option value="Iceland">Iceland</option>
+                        <option value="India">India</option>
+                        <option value="Indonesia">Indonesia</option>
+                        <option value="Iran">Iran</option>
+                        <option value="Iraq">Iraq</option>
+                        <option value="Ireland">Ireland</option>
+                        <option value="Italy">Italy</option>
+                        <option value="Japan">Japan</option>
+                        <option value="Jordan">Jordan</option>
+                        <option value="Kazakhstan">Kazakhstan</option>
+                        <option value="Kenya">Kenya</option>
+                        <option value="Kuwait">Kuwait</option>
+                        <option value="Kyrgyzstan">Kyrgyzstan</option>
+                        <option value="Lebanon">Lebanon</option>
+                        <option value="Libya">Libya</option>
+                        <option value="Malaysia">Malaysia</option>
+                        <option value="Maldives">Maldives</option>
+                        <option value="Mexico">Mexico</option>
+                        <option value="Morocco">Morocco</option>
+                        <option value="Netherlands">Netherlands</option>
+                        <option value="New Zealand">New Zealand</option>
+                        <option value="Norway">Norway</option>
+                        <option value="Oman">Oman</option>
+                        <option value="Pakistan">Pakistan</option>
+                        <option value="Palestine">Palestine</option>
+                        <option value="Peru">Peru</option>
+                        <option value="Philippines">Philippines</option>
+                        <option value="Poland">Poland</option>
+                        <option value="Portugal">Portugal</option>
+                        <option value="Qatar">Qatar</option>
+                        <option value="Romania">Romania</option>
+                        <option value="Russia">Russia</option>
+                        <option value="Saudi Arabia">Saudi Arabia</option>
+                        <option value="Singapore">Singapore</option>
+                        <option value="South Africa">South Africa</option>
+                        <option value="South Korea">South Korea</option>
+                        <option value="Spain">Spain</option>
+                        <option value="Sri Lanka">Sri Lanka</option>
+                        <option value="Sudan">Sudan</option>
+                        <option value="Sweden">Sweden</option>
+                        <option value="Switzerland">Switzerland</option>
+                        <option value="Syria">Syria</option>
+                        <option value="Taiwan">Taiwan</option>
+                        <option value="Tajikistan">Tajikistan</option>
+                        <option value="Thailand">Thailand</option>
+                        <option value="Tunisia">Tunisia</option>
+                        <option value="Turkey">Turkey</option>
+                        <option value="Turkmenistan">Turkmenistan</option>
+                        <option value="UAE">UAE</option>
+                        <option value="United Arab Emirates">United Arab Emirates</option>
+                        <option value="United Kingdom">United Kingdom</option>
+                        <option value="United States">United States</option>
+                        <option value="Uzbekistan">Uzbekistan</option>
+                        <option value="Vietnam">Vietnam</option>
+                        <option value="Yemen">Yemen</option>
+                        <option value="Zimbabwe">Zimbabwe</option>
+                    </select>
+                    <p id="country-recommendation" class="mt-2 text-xs text-slate-400">Recommended countries: Egypt, Saudi Arabia, Turkey, Indonesia, Pakistan.</p>
+                </div>
+<div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">City</label>
+                    <div id="city-list-container" class="relative">
+                        <input type="text" id="city-input" placeholder="Select a country first to choose a city" class="w-full bg-slate-800/50 border border-slate-600 rounded-lg px-3 py-2 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-islamic-green" list="city-suggestions" disabled>
+                        <datalist id="city-suggestions"></datalist>
+                        <ul id="city-suggestion-list" class="hidden absolute z-20 mt-1 w-full max-h-52 overflow-y-auto rounded-2xl border border-slate-600 bg-slate-900/95 shadow-xl text-left"></ul>
+                    </div>
+                    <p id="city-recommendations" class="mt-2 text-xs text-slate-400">Choose a country first to see city recommendations.</p>
+                </div>
+
+                <div class="flex gap-3">
+                    <button id="detect-location" class="flex-1 bg-gradient-to-r from-islamic-green to-emerald-600 hover:from-emerald-600 hover:to-teal-600 text-white py-3 px-6 rounded-xl transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl border border-islamic-green/50">
+                        <i class="fas fa-crosshairs mr-2"></i>Detect Location
+                    </button>
+                    <button id="manual-location" class="flex-1 bg-slate-700/50 hover:bg-slate-600/50 text-white py-3 px-6 rounded-xl transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl border border-slate-600/50">
+                        <i class="fas fa-search mr-2"></i>Search City
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Prayer Times Grid -->
+        <div id="prayer-times-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <!-- Fajr -->
+            <div class="prayer-card bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-white/10 shadow-2xl transition-all duration-500 hover:bg-white/10 hover:scale-105 hover:shadow-3xl animate-fade-in" data-prayer="Fajr">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gradient-to-br from-indigo-500/20 to-purple-600/20 rounded-2xl flex items-center justify-center mr-4 border border-indigo-400/30">
+                            <i class="fas fa-moon text-indigo-400 text-2xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-xl font-bold font-arabic text-white">Fajr</span>
+                            <p class="text-xs text-slate-400 font-arabic">الفجر</p>
+                        </div>
+                    </div>
+                    <span class="text-lg font-mono font-bold text-slate-300" id="fajr-time">--:--</span>
+                </div>
+                <p class="text-sm text-slate-400 font-arabic">Dawn Prayer - صلاة الفجر</p>
+            </div>
+
+            <!-- Sunrise -->
+            <div class="prayer-card bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-white/10 shadow-2xl transition-all duration-500 hover:bg-white/10 hover:scale-105 hover:shadow-3xl animate-fade-in" data-prayer="Sunrise">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gradient-to-br from-yellow-500/20 to-orange-500/20 rounded-2xl flex items-center justify-center mr-4 border border-yellow-400/30">
+                            <i class="fas fa-sun text-yellow-400 text-2xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-xl font-bold font-arabic text-white">Sunrise</span>
+                            <p class="text-xs text-slate-400 font-arabic">الشروق</p>
+                        </div>
+                    </div>
+                    <span class="text-lg font-mono font-bold text-slate-300" id="sunrise-time">--:--</span>
+                </div>
+                <p class="text-sm text-slate-400 font-arabic">Sunrise Time - وقت الشروق</p>
+            </div>
+
+            <!-- Dhuhr -->
+            <div class="prayer-card bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-white/10 shadow-2xl transition-all duration-500 hover:bg-white/10 hover:scale-105 hover:shadow-3xl animate-fade-in" data-prayer="Dhuhr">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gradient-to-br from-orange-500/20 to-red-500/20 rounded-2xl flex items-center justify-center mr-4 border border-orange-400/30">
+                            <i class="fas fa-sun text-orange-400 text-2xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-xl font-bold font-arabic text-white">Dhuhr</span>
+                            <p class="text-xs text-slate-400 font-arabic">الظهر</p>
+                        </div>
+                    </div>
+                    <span class="text-lg font-mono font-bold text-slate-300" id="dhuhr-time">--:--</span>
+                </div>
+                <p class="text-sm text-slate-400 font-arabic">Noon Prayer - صلاة الظهر</p>
+            </div>
+
+            <!-- Asr -->
+            <div class="prayer-card bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-white/10 shadow-2xl transition-all duration-500 hover:bg-white/10 hover:scale-105 hover:shadow-3xl animate-fade-in" data-prayer="Asr">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-2xl flex items-center justify-center mr-4 border border-blue-400/30">
+                            <i class="fas fa-cloud-sun text-blue-400 text-2xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-xl font-bold font-arabic text-white">Asr</span>
+                            <p class="text-xs text-slate-400 font-arabic">العصر</p>
+                        </div>
+                    </div>
+                    <span class="text-lg font-mono font-bold text-slate-300" id="asr-time">--:--</span>
+                </div>
+                <p class="text-sm text-slate-400 font-arabic">Afternoon Prayer - صلاة العصر</p>
+            </div>
+
+            <!-- Maghrib -->
+            <div class="prayer-card bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-white/10 shadow-2xl transition-all duration-500 hover:bg-white/10 hover:scale-105 hover:shadow-3xl animate-fade-in" data-prayer="Maghrib">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gradient-to-br from-red-500/20 to-pink-500/20 rounded-2xl flex items-center justify-center mr-4 border border-red-400/30">
+                            <svg class="w-7 h-7 text-red-300" viewBox="0 0 48 48" fill="none" aria-label="Maghrib logo" role="img">
+                                <circle cx="24" cy="20" r="8" fill="currentColor" opacity="0.95"></circle>
+                                <path d="M8 30H40" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+                                <path d="M15 35C17.5 31.5 21 30 24 30C27 30 30.5 31.5 33 35" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="text-xl font-bold font-arabic text-white">Maghrib</span>
+                            <p class="text-xs text-slate-400 font-arabic">المغرب</p>
+                        </div>
+                    </div>
+                    <span class="text-lg font-mono font-bold text-slate-300" id="maghrib-time">--:--</span>
+                </div>
+                <p class="text-sm text-slate-400 font-arabic">Sunset Prayer - صلاة المغرب</p>
+            </div>
+
+            <!-- Isha -->
+            <div class="prayer-card bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-white/10 shadow-2xl transition-all duration-500 hover:bg-white/10 hover:scale-105 hover:shadow-3xl animate-fade-in" data-prayer="Isha">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gradient-to-br from-indigo-500/20 to-blue-600/20 rounded-2xl flex items-center justify-center mr-4 border border-indigo-400/30">
+                            <i class="fas fa-star text-indigo-400 text-2xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-xl font-bold font-arabic text-white">Isha</span>
+                            <p class="text-xs text-slate-400 font-arabic">العشاء</p>
+                        </div>
+                    </div>
+                    <span class="text-lg font-mono font-bold text-slate-300" id="isha-time">--:--</span>
+                </div>
+                <p class="text-sm text-slate-400 font-arabic">Night Prayer - صلاة العشاء</p>
+            </div>
+        </div>
+
+        <!-- Additional Times -->
+        <div class="bg-white/5 backdrop-blur-xl rounded-3xl p-6 mb-6 border border-white/10 shadow-2xl animate-fade-in">
+            <h3 class="text-xl font-semibold mb-6 flex items-center font-arabic">
+                <i class="fas fa-clock text-islamic-green mr-3 text-2xl"></i>
+                Additional Times - الأوقات الإضافية
+            </h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="text-center p-4 bg-slate-800/30 rounded-2xl border border-slate-700/50">
+                    <p class="text-sm text-slate-400 mb-1 font-arabic">Imsak</p>
+                    <p class="text-xl font-bold font-arabic" id="imsak-time">--:--</p>
+                    <p class="text-xs text-slate-500 font-arabic">الإمساك</p>
+                </div>
+                <div class="text-center p-4 bg-slate-800/30 rounded-2xl border border-slate-700/50">
+                    <p class="text-sm text-slate-400 mb-1 font-arabic">Midnight</p>
+                    <p class="text-xl font-bold font-arabic" id="midnight-time">--:--</p>
+                    <p class="text-xs text-slate-500 font-arabic">منتصف الليل</p>
+                </div>
+                <div class="text-center p-4 bg-slate-800/30 rounded-2xl border border-slate-700/50">
+                    <p class="text-sm text-slate-400 mb-1 font-arabic">First Third</p>
+                    <p class="text-xl font-bold font-arabic" id="firstthird-time">--:--</p>
+                    <p class="text-xs text-slate-500 font-arabic">الثلث الأول</p>
+                </div>
+                <div class="text-center p-4 bg-slate-800/30 rounded-2xl border border-slate-700/50">
+                    <p class="text-sm text-slate-400 mb-1 font-arabic">Last Third</p>
+                    <p class="text-xl font-bold font-arabic" id="lastthird-time">--:--</p>
+                    <p class="text-xs text-slate-500 font-arabic">الثلث الأخير</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alerts -->
+        <section id="notifications-section" class="scroll-mt-24 bg-white/5 backdrop-blur-xl rounded-3xl p-6 mb-6 border border-white/10 shadow-2xl animate-fade-in">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <h3 class="text-xl font-semibold mb-2 flex items-center font-arabic">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="mr-3 h-5 w-5 text-islamic-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.25 18.75a2.25 2.25 0 0 1-4.5 0m8.25-2.25H6.75c-.62 0-.98-.7-.62-1.2l1.17-1.65c.3-.42.45-.93.45-1.44V10.5a4.25 4.25 0 1 1 8.5 0v1.71c0 .51.16 1.02.45 1.44l1.17 1.65c.36.5 0 1.2-.62 1.2Z"></path>
+                        </svg>
+                        Alerts - التنبيهات
+                    </h3>
+                    <p class="text-sm text-slate-400">Manage prayer reminders and browser notification access.</p>
+                </div>
+                <span id="alerts-status-pill" class="inline-flex items-center rounded-full border border-emerald-400/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">Off</span>
+            </div>
+
+            <div id="notif-row" class="mt-5 flex cursor-pointer items-center justify-between rounded-2xl border border-white/10 bg-slate-800/30 px-4 py-4 transition-all duration-150 hover:bg-slate-800/45 active:scale-[0.99]" role="button" tabindex="0" aria-pressed="false" aria-labelledby="notif-title notif-description notif-lbl">
+                <div>
+                    <p id="notif-title" class="text-sm font-medium text-white">Prayer Alerts</p>
+                    <p id="notif-description" class="mt-1 text-xs text-slate-400">Receive reminders 10 minutes before upcoming prayers.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span id="notif-lbl" class="text-sm font-medium text-slate-300">Off</span>
+                    <div id="notif-track" class="relative h-7 w-12 rounded-full bg-slate-700 transition-all duration-150 after:absolute after:left-1 after:top-1 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-all after:duration-150 after:content-[''] data-[on=true]:bg-emerald-500 data-[on=true]:after:left-6"></div>
+                </div>
+            </div>
+
+            <div class="mt-4 rounded-2xl border border-white/10 bg-slate-900/30 p-4">
+                <label for="notification-offset" class="block text-sm text-slate-300">Reminder Time</label>
+                <p class="mt-1 text-xs text-slate-400">Choose how many minutes before the next prayer the alert should appear.</p>
+                <select id="notification-offset" class="mt-3 w-full bg-slate-700/50 border border-slate-600 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-islamic-green focus:border-transparent transition-all duration-300">
+                    <option value="10">10 minutes before</option>
+                    <option value="15">15 minutes before</option>
+                    <option value="20">20 minutes before</option>
+                    <option value="25">25 minutes before</option>
+                </select>
+            </div>
+
+            <div id="mobile-reminder-card" class="mt-4 rounded-2xl border border-emerald-400/20 bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-slate-900/30 p-4 md:hidden">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300/80">Next Reminder</p>
+                        <p id="mobile-reminder-name" class="mt-2 text-lg font-semibold text-white">Loading...</p>
+                        <p id="mobile-reminder-detail" class="mt-1 text-xs text-slate-300">Checking the next pre-prayer reminder.</p>
+                    </div>
+                    <div class="rounded-2xl border border-white/10 bg-slate-950/40 px-3 py-2 text-right shadow-lg">
+                        <p class="text-[11px] uppercase tracking-[0.18em] text-slate-400">Starts In</p>
+                        <p id="mobile-reminder-countdown" class="mt-1 text-2xl font-mono font-bold text-white">--:--:--</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="notif-sound-row" class="mt-4 flex cursor-pointer items-center justify-between rounded-2xl border border-white/10 bg-slate-800/30 px-4 py-4 transition-all duration-150 hover:bg-slate-800/45 active:scale-[0.99]" role="button" tabindex="0" aria-pressed="true" aria-labelledby="notif-sound-title notif-sound-description notif-sound-lbl">
+                <div>
+                    <p id="notif-sound-title" class="text-sm font-medium text-white">Notification Sound</p>
+                    <p id="notif-sound-description" class="mt-1 text-xs text-slate-400">Play a short sound when a prayer reminder appears.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span id="notif-sound-lbl" class="text-sm font-medium text-slate-300">On</span>
+                    <div id="notif-sound-track" class="relative h-7 w-12 rounded-full bg-slate-700 transition-all duration-150 after:absolute after:left-1 after:top-1 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-all after:duration-150 after:content-[''] data-[on=true]:bg-emerald-500 data-[on=true]:after:left-6"></div>
+                </div>
+            </div>
+
+            <div class="mt-4 rounded-2xl border border-white/10 bg-slate-900/30 p-4">
+                <div class="grid gap-3 sm:grid-cols-2">
+                    <label class="block text-sm text-slate-300">Sound style
+                        <select id="notif-sound-style" class="mt-2 w-full rounded-xl border border-white/10 bg-slate-800/70 px-3 py-3 text-sm text-white">
+                            <option value="soft">Soft chime</option><option value="double">Double chime</option><option value="wood">Warm tone</option>
+                        </select>
+                    </label>
+                    <label class="block text-sm text-slate-300">Sound volume <span id="notif-volume-label">35%</span>
+                        <input id="notif-sound-volume" class="mt-3 w-full accent-emerald-400" type="range" min="5" max="80" step="5" value="35">
+                    </label>
+                </div>
+                <p class="mt-2 text-xs text-slate-500">Choose a gentle in-page reminder tone. Your device may use its own sound for browser notifications.</p>
+            </div>
+
+            <div class="mt-4 rounded-2xl border border-white/10 bg-slate-900/30 p-4">
+                <p class="text-sm text-slate-300">Permission</p>
+                <p id="alerts-permission" class="mt-1 text-xs text-slate-400">Checking browser notification permission...</p>
+                <button id="test-notification-button" type="button" class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-500/15 px-4 py-3 text-sm font-medium text-emerald-100 transition-all duration-150 hover:bg-emerald-500/25 active:scale-[0.99]">
+                    <i class="fas fa-bell"></i>
+                    <span>Test Notification</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Settings -->
+        <div id="settings-section" class="scroll-mt-24 bg-white/5 backdrop-blur-xl rounded-3xl p-6 mb-6 border border-white/10 shadow-2xl animate-fade-in">
+            <h3 class="text-xl font-semibold mb-6 flex items-center font-arabic">
+                <i class="fas fa-cog text-islamic-green mr-3 text-2xl"></i>
+                Settings - الإعدادات
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Time Format -->
+                <div class="p-4 bg-slate-800/30 rounded-2xl border border-slate-700/50">
+                    <label for="time-format" class="block text-sm font-medium text-slate-300 mb-3 font-arabic">Time Format - تنسيق الوقت</label>
+                    <select id="time-format" class="w-full bg-slate-700/50 border border-slate-600 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-islamic-green focus:border-transparent transition-all duration-300">
+                        <option value="24">24 Hour - 24 ساعة</option>
+                        <option value="12">12 Hour - 12 ساعة</option>
+                    </select>
+                </div>
+
+                <!-- Calculation Method -->
+                <div class="p-4 bg-slate-800/30 rounded-2xl border border-slate-700/50">
+                    <label for="calculation-method" class="block text-sm font-medium text-slate-300 mb-3 font-arabic">Calculation Method - طريقة الحساب</label>
+                    <select id="calculation-method" class="w-full bg-slate-700/50 border border-slate-600 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-islamic-green focus:border-transparent transition-all duration-300">
+                        <option value="5">Egyptian General Authority · Egypt</option><option value="3">Muslim World League</option><option value="2">ISNA · North America</option><option value="1">Karachi</option><option value="4">Umm Al-Qura · Makkah</option><option value="0">Jafari / Ithna-Ashari</option><option value="7">Tehran</option><option value="8">Gulf Region</option><option value="9">Kuwait</option><option value="10">Qatar</option><option value="11">Singapore</option><option value="12">France</option><option value="13">Diyanet · Turkey</option><option value="14">Russia</option><option value="15">Moonsighting Committee</option><option value="16">Dubai · experimental</option><option value="17">JAKIM · Malaysia</option><option value="18">Tunisia</option><option value="19">Algeria</option><option value="20">KEMENAG · Indonesia</option><option value="21">Morocco</option><option value="22">Lisbon · Portugal</option><option value="23">Jordan</option>
+                    </select>
+                </div>
+
+                <div class="p-4 bg-slate-800/30 rounded-2xl border border-slate-700/50">
+                    <label class="block text-sm font-medium text-slate-300 mb-3 font-arabic" for="asr-school">Asr Calculation · المذهب في العصر</label>
+                    <select id="asr-school" class="w-full bg-slate-700/50 border border-slate-600 rounded-xl px-4 py-3 text-white">
+                        <option value="0">Shafi'i / Standard</option>
+                        <option value="1">Hanafi</option>
+                    </select>
+                    <p class="mt-2 text-xs text-slate-400">Changes the Asr calculation only.</p>
+                </div>
+                <!-- Theme Toggle -->
+                <div class="p-4 bg-slate-800/30 rounded-2xl border border-slate-700/50">
+                    <label class="block text-sm font-medium text-slate-300 mb-3 font-arabic">Theme - المظهر</label>
+                    <button id="theme-toggle" class="w-full bg-slate-700/50 border border-slate-600 rounded-xl px-4 py-3 text-white hover:bg-slate-600/50 transition-all duration-300 hover:scale-105 flex items-center justify-center shadow-lg">
+                        <i class="fas fa-moon mr-3 text-xl"></i>
+                        <span class="font-arabic">Dark Mode - الوضع المظلم</span>
+                    </button>
+                </div>
+                <div class="p-4 bg-slate-800/30 rounded-2xl border border-slate-700/50">
+                    <label for="appearance-theme" class="block text-sm font-medium text-slate-300 mb-3">Color theme · ألوان التطبيق</label>
+                    <select id="appearance-theme" class="w-full bg-slate-700/50 border border-slate-600 rounded-xl px-4 py-3 text-white">
+                        <option value="midnight">Midnight Blue</option>
+                        <option value="emerald">Emerald Garden</option>
+                        <option value="ocean">Deep Ocean</option>
+                        <option value="violet">Royal Violet</option>
+                        <option value="sand">Warm Sand</option>
+                        <option value="rose">Rosewood</option>
+                        <option value="light">Soft Light</option>
+                    </select>
+                    <p class="mt-2 text-xs text-slate-400">Choose a complete color palette for the whole app.</p>
+                </div>
+                <div class="p-4 bg-slate-800/30 rounded-2xl border border-slate-700/50 settings-option-card">
+                    <span class="block text-sm font-medium text-slate-300 mb-3">Completion effects · مؤثرات الإنجاز</span>
+                    <label class="settings-check-row"><input id="completion-celebration" type="checkbox" checked><span><b>Quick celebration</b><small>A subtle effect when you complete all five prayers or a Tasbih target.</small></span></label>
+                    <label class="settings-check-row"><input id="completion-vibration" type="checkbox"><span><b>Haptic feedback</b><small>Short vibration on supported devices when a goal is completed.</small></span></label>
+                </div>
+                <div class="p-4 bg-slate-800/30 rounded-2xl border border-slate-700/50 settings-option-card">
+                    <span class="block text-sm font-medium text-slate-300 mb-3">Display · العرض</span>
+                    <label class="settings-check-row"><input id="compact-display" type="checkbox"><span><b>Compact cards</b><small>Reduce card spacing to fit more information on screen.</small></span></label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Islamic Events -->
+        <section id="events-section" class="scroll-mt-24 mb-8 animate-fade-in" aria-labelledby="events-title">
+            <div class="relative overflow-hidden rounded-3xl border border-emerald-400/15 bg-gradient-to-br from-slate-900/95 via-slate-900/85 to-emerald-950/35 p-5 shadow-2xl sm:p-7">
+                <div class="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-emerald-400/10 blur-3xl"></div>
+                <div class="relative mb-7 flex items-center gap-4">
+                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-emerald-300/20 bg-emerald-400/10 text-emerald-300">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" class="events-heading-icon"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m12 13 .8 1.6 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3z"/></svg>
+                    </div>
+                    <div>
+                        <p class="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300/75">Islamic Calendar</p>
+                        <h3 id="events-title" class="text-2xl font-bold text-white font-arabic">المناسبات الإسلامية</h3>
+                        <p class="mt-1 text-sm text-slate-400">المواعيد القادمة والوقت المتبقي لكل مناسبة</p>
+                    </div>
+                </div>
+                <div class="relative grid grid-cols-1 gap-4 md:grid-cols-3">
+                    <article class="group rounded-2xl border border-emerald-300/20 bg-gradient-to-br from-emerald-500/15 to-teal-500/5 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300/40 hover:shadow-lg hover:shadow-emerald-950/20">
+                        <div class="mb-5 flex items-center justify-between">
+                            <span class="rounded-full border border-emerald-300/20 bg-emerald-300/10 px-3 py-1 text-xs font-medium text-emerald-200">01 · Ramadan</span>
+                            <i class="fas fa-moon text-2xl text-emerald-300"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white font-arabic">رمضان</h4>
+                        <p class="mt-1 text-sm text-slate-400">بداية الشهر المبارك</p>
+                        <div class="mt-5 border-t border-emerald-200/10 pt-4">
+                            <p class="text-xs text-slate-400">Start date · التاريخ</p>
+                            <p class="mt-1 text-sm font-medium text-slate-100" id="ramadan-date">Calculating...</p>
+                            <p class="mt-4 text-xs text-slate-400">Time remaining · المتبقي</p>
+                            <p class="mt-1 text-3xl font-bold tracking-tight text-emerald-200 font-mono" id="ramadan-countdown">--</p>
+                        </div>
+                    </article>
+                    <article class="group rounded-2xl border border-amber-300/20 bg-gradient-to-br from-amber-500/15 to-orange-500/5 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-amber-300/40 hover:shadow-lg hover:shadow-amber-950/20">
+                        <div class="mb-5 flex items-center justify-between">
+                            <span class="rounded-full border border-amber-300/20 bg-amber-300/10 px-3 py-1 text-xs font-medium text-amber-200">02 · Eid Al-Fitr</span>
+                            <i class="fas fa-star-and-crescent text-2xl text-amber-300"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white font-arabic">عيد الفطر</h4>
+                        <p class="mt-1 text-sm text-slate-400">فرحة إتمام شهر رمضان</p>
+                        <div class="mt-5 border-t border-amber-200/10 pt-4">
+                            <p class="text-xs text-slate-400">Date · التاريخ</p>
+                            <p class="mt-1 text-sm font-medium text-slate-100" id="eid-fitr-date">Calculating...</p>
+                            <p class="mt-4 text-xs text-slate-400">Time remaining · المتبقي</p>
+                            <p class="mt-1 text-3xl font-bold tracking-tight text-amber-200 font-mono" id="eid-fitr-countdown">--</p>
+                        </div>
+                    </article>
+                    <article class="group rounded-2xl border border-rose-300/20 bg-gradient-to-br from-rose-500/15 to-pink-500/5 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-rose-300/40 hover:shadow-lg hover:shadow-rose-950/20">
+                        <div class="mb-5 flex items-center justify-between">
+                            <span class="rounded-full border border-rose-300/20 bg-rose-300/10 px-3 py-1 text-xs font-medium text-rose-200">03 · Eid Al-Adha</span>
+                            <i class="fas fa-kaaba text-2xl text-rose-300"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white font-arabic">عيد الأضحى</h4>
+                        <p class="mt-1 text-sm text-slate-400">عيد الأضحى المبارك</p>
+                        <div class="mt-5 border-t border-rose-200/10 pt-4">
+                            <p class="text-xs text-slate-400">Date · التاريخ</p>
+                            <p class="mt-1 text-sm font-medium text-slate-100" id="eid-adha-date">Calculating...</p>
+                            <p class="mt-4 text-xs text-slate-400">Time remaining · المتبقي</p>
+                            <p class="mt-1 text-3xl font-bold tracking-tight text-rose-200 font-mono" id="eid-adha-countdown">--</p>
+                        </div>
+                    </article>
+                </div>
+                <p class="relative mt-5 text-xs leading-6 text-slate-500">ملاحظة: التواريخ الهجرية تقديرية وقد تختلف حسب رؤية الهلال والإعلان الرسمي.</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-slate-400 text-sm animate-fade-in">
+            <p class="mb-4 font-arabic">Made with ❤️ for the Ummah - صنع بحب للأمة</p>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-4 mb-4">
+                <div class="text-center">
+                    <p class="text-xs">Made in 🇪🇬 BY Mohamed</p>
+                    <p class="text-xs mt-1">Data provided by Aladhan API</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    </div>
+
+    <!-- Side Navigation Drawer -->
+    <div id="side-menu-backdrop" class="side-menu-backdrop" hidden></div>
+    <aside id="side-menu" class="side-menu-panel" role="dialog" aria-modal="true" aria-label="Main menu" aria-hidden="true" inert>
+        <div class="side-menu-heading">
+            <div class="side-menu-brand">
+                <span class="side-menu-brand-icon"><img src="favicon-v2.svg?v=1" alt="" class="side-menu-app-logo"></span>
+                <span><strong>WIRD</strong><small>Your daily companion</small></span>
+            </div>
+            <button type="button" id="side-menu-close" class="side-menu-close" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        </div>
+        <p class="side-menu-label">NAVIGATION</p>
+        <div class="side-menu-links">
+            <button type="button" class="side-menu-link" data-menu-page="home"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></g></svg><span>Home</span></button>
+            <button type="button" class="side-menu-link" data-menu-page="events"><svg viewBox="0 0 24 24" aria-hidden="true"><g><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></g></svg><span>المناسبات</span></button>
+            <button type="button" class="side-menu-link" data-menu-page="notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></g></svg><span>Alerts</span></button>
+            <button type="button" class="side-menu-link" data-menu-page="settings"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.75v2M12 19.25v2M21.25 12h-2M4.75 12h-2M18.54 5.46l-1.42 1.42M6.88 17.12l-1.42 1.42M18.54 18.54l-1.42-1.42M6.88 6.88 5.46 5.46"/><circle cx="12" cy="12" r="7.25"/><circle cx="12" cy="12" r="2.75"/></svg><span>Settings</span></button>
+            <button type="button" class="side-menu-link" data-menu-page="qibla"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4z"/></svg><span>Qibla</span></button>
+            <button type="button" class="side-menu-link" data-menu-page="tracker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z"/><path d="m7 12 3 3 7-7M8 2v4m8-4v4"/></svg><span>Prayer Tracker</span></button>
+            <button type="button" class="side-menu-link" data-menu-page="tasbih"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M1 12h3m16 0h3"/></svg><span>Tasbih</span></button>
+            <button type="button" class="side-menu-link" data-menu-page="focus"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2M8 2h8"/></svg><span>Focus Sessions</span></button>
+        </div>
+        <div class="side-menu-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="side-menu-location-label">Current location</span></div>
+    </aside>
+
+    <!-- Install App Button -->
+    <button id="install-button" class="install-cta fixed right-4 top-4 z-50 hidden items-center gap-3 rounded-2xl border border-islamic-green/50 bg-gradient-to-r from-islamic-green to-emerald-600 px-4 py-3 text-sm text-white shadow-2xl backdrop-blur-xl transition-all duration-300 sm:right-6 sm:top-6 sm:px-6 sm:text-base">
+        <i class="fas fa-mobile-alt text-xl"></i>
+        <span id="install-button-label" class="font-arabic">Install App - تثبيت التطبيق</span>
+    </button>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Bottom navigation" class="fixed inset-x-0 bottom-0 z-50 px-3 pb-3 pt-2 sm:px-4" style="padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);">
+        <div id="bottom-nav-shell" class="mx-auto flex h-[60px] max-w-md items-center justify-between rounded-[22px] border border-white/10 bg-slate-950/75 px-2 shadow-[0_10px_30px_rgba(2,6,23,0.35)] backdrop-blur-xl supports-[backdrop-filter]:bg-slate-950/60 dark:border-white/10 dark:bg-slate-950/75">
+            <button type="button" class="nav-tab group relative flex h-12 min-w-0 flex-1 select-none touch-manipulation items-center justify-center rounded-2xl px-1 text-slate-400 transition-all duration-150 hover:text-white active:scale-95" data-page="home" data-target="home-section" aria-label="Go to Home section" aria-current="page">
+                <span class="pointer-events-none absolute inset-x-3 bottom-1 h-0.5 rounded-full bg-emerald-400 opacity-100 transition-all duration-150"></span>
+                <span class="pointer-events-none absolute inset-x-2 inset-y-1 rounded-2xl bg-emerald-400/12 opacity-100 blur-md transition-all duration-150"></span>
+                <span class="relative flex flex-col items-center justify-center gap-0.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m3.75 9 8.25-6 8.25 6v9.75a1.5 1.5 0 0 1-1.5 1.5h-3.75v-6h-6v6H5.25a1.5 1.5 0 0 1-1.5-1.5V9Z"></path>
+                    </svg>
+                    <span class="text-[11px] font-medium leading-none">Home</span>
+                </span>
+            </button>
+
+            <button type="button" class="nav-tab group relative flex h-12 min-w-0 flex-1 select-none touch-manipulation items-center justify-center rounded-2xl px-1 text-slate-400 transition-all duration-150 hover:text-white active:scale-95" data-page="countdown" data-target="countdown-section" aria-label="Go to Countdown section">
+                <span class="pointer-events-none absolute inset-x-3 bottom-1 h-0.5 rounded-full bg-emerald-400 opacity-0 transition-all duration-150"></span>
+                <span class="pointer-events-none absolute inset-x-2 inset-y-1 rounded-2xl bg-emerald-400/12 opacity-0 blur-md transition-all duration-150"></span>
+                <span class="relative flex flex-col items-center justify-center gap-0.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <circle cx="12" cy="13" r="7.25"></circle>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 13V9.5m0 3.5 2.5 2.5M9 3.75h6"></path>
+                    </svg>
+                    <span class="text-[11px] font-medium leading-none">Countdown</span>
+                </span>
+            </button>
+
+            <button type="button" class="nav-tab group relative flex h-12 min-w-0 flex-1 select-none touch-manipulation items-center justify-center rounded-2xl px-1 text-slate-400 transition-all duration-150 hover:text-white active:scale-95" data-page="notifications" data-target="notifications-section" aria-label="Go to Alerts section">
+                <span class="pointer-events-none absolute inset-x-3 bottom-1 h-0.5 rounded-full bg-emerald-400 opacity-0 transition-all duration-150"></span>
+                <span class="pointer-events-none absolute inset-x-2 inset-y-1 rounded-2xl bg-emerald-400/12 opacity-0 blur-md transition-all duration-150"></span>
+                <span id="alerts-badge" class="absolute right-[28%] top-1.5 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-slate-950 transition-all duration-150"></span>
+                <span class="relative flex flex-col items-center justify-center gap-0.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14.25 18.75a2.25 2.25 0 0 1-4.5 0m8.25-2.25H6.75c-.62 0-.98-.7-.62-1.2l1.17-1.65c.3-.42.45-.93.45-1.44V10.5a4.25 4.25 0 1 1 8.5 0v1.71c0 .51.16 1.02.45 1.44l1.17 1.65c.36.5 0 1.2-.62 1.2Z"></path>
+                    </svg>
+                    <span class="text-[11px] font-medium leading-none">Alerts</span>
+                </span>
+            </button>
+
+            <button type="button" class="nav-tab group relative flex h-12 min-w-0 flex-1 select-none touch-manipulation items-center justify-center rounded-2xl px-1 text-slate-400 transition-all duration-150 hover:text-white active:scale-95" data-page="settings" data-target="settings-section" aria-label="Go to Settings section">
+                <span class="pointer-events-none absolute inset-x-3 bottom-1 h-0.5 rounded-full bg-emerald-400 opacity-0 transition-all duration-150"></span>
+                <span class="pointer-events-none absolute inset-x-2 inset-y-1 rounded-2xl bg-emerald-400/12 opacity-0 blur-md transition-all duration-150"></span>
+                <span class="relative flex flex-col items-center justify-center gap-0.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.59 4.58 10.2 3h3.6l.61 1.58a1.5 1.5 0 0 0 1.8.91l1.62-.42 1.8 3.12-1.14 1.2a1.5 1.5 0 0 0 0 2.22l1.14 1.2-1.8 3.12-1.62-.42a1.5 1.5 0 0 0-1.8.91L13.8 18h-3.6l-.61-1.58a1.5 1.5 0 0 0-1.8-.91l-1.62.42-1.8-3.12 1.14-1.2a1.5 1.5 0 0 0 0-2.22l-1.14-1.2 1.8-3.12 1.62.42a1.5 1.5 0 0 0 1.8-.91Z"></path>
+                        <circle cx="12" cy="10.5" r="2.8"></circle>
+                    </svg>
+                    <span class="text-[11px] font-medium leading-none">Settings</span>
+                </span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        const navSections = {
+            home: 'app-page-home',
+            events: 'app-page-events',
+            notifications: 'app-page-notifications',
+            settings: 'app-page-settings',
+            qibla: 'app-page-qibla',
+            tracker: 'app-page-tracker',
+            tasbih: 'app-page-tasbih',
+            focus: 'app-page-focus',
+        };
+
+        function buildIndependentPages() {
+            const main = document.getElementById('main-content');
+            if (!main || main.dataset.pagesBuilt === 'true') return;
+            main.dataset.pagesBuilt = 'true';
+
+            const originalChildren = Array.from(main.children);
+            const pageSpecs = [
+                { key: 'home', title: 'Home', ids: ['home-section'], footer: true },
+                { key: 'events', title: 'المناسبات', ids: ['events-section'] },
+                { key: 'notifications', title: 'Alerts', ids: ['notifications-section'] },
+                { key: 'settings', title: 'Settings', ids: ['settings-section'] },
+                { key: 'qibla', title: 'Qibla', ids: [] },
+                { key: 'tracker', title: 'Prayer Tracker', ids: [] },
+                { key: 'tasbih', title: 'Tasbih', ids: [] },
+                { key: 'focus', title: 'Focus Sessions', ids: [] },
+            ];
+            const pages = {};
+            pageSpecs.forEach(spec => {
+                const page = document.createElement('section');
+                page.id = 'app-page-' + spec.key;
+                page.className = 'app-page animate-fade-in';
+                page.dataset.appPage = spec.key;
+                page.setAttribute('aria-label', spec.title);
+                pages[spec.key] = page;
+            });
+
+            pages.qibla.innerHTML = '<div class="feature-panel qibla-feature-panel" id="qibla-tools"><div class="qibla-heading"><span class="qibla-kicker">DIRECTION FINDER</span><h2>Qibla Compass</h2><p>Direction to the Kaaba from your current location.</p></div><div class="qibla-compass" role="img" aria-label="Compass showing the direction to the Qibla"><span class="qibla-degree-label qibla-deg-0">0°</span><span class="qibla-degree-label qibla-deg-45">45°</span><span class="qibla-degree-label qibla-deg-90">90°</span><span class="qibla-degree-label qibla-deg-135">135°</span><span class="qibla-degree-label qibla-deg-180">180°</span><span class="qibla-degree-label qibla-deg-225">225°</span><span class="qibla-degree-label qibla-deg-270">270°</span><span class="qibla-degree-label qibla-deg-315">315°</span><span class="qibla-cardinal qibla-n">N</span><span class="qibla-cardinal qibla-e">E</span><span class="qibla-cardinal qibla-s">S</span><span class="qibla-cardinal qibla-w">W</span><span class="qibla-intercardinal qibla-ne">NE</span><span class="qibla-intercardinal qibla-se">SE</span><span class="qibla-intercardinal qibla-sw">SW</span><span class="qibla-intercardinal qibla-nw">NW</span><span class="qibla-kaaba-marker" id="qibla-kaaba-marker" aria-label="Fixed Kaaba direction"><span class="qibla-kaaba-cube"><i></i></span><small>KAABA</small></span><div class="qibla-needle" id="qibla-needle"><span class="qibla-needle-north"></span><span class="qibla-needle-south"></span></div><div class="qibla-center"><span></span></div></div><div class="qibla-readout"><strong id="qibla-degree">—°</strong><div><p id="qibla-direction">Waiting for location</p><small id="qibla-location">Set your location on Home</small></div></div><div class="qibla-actions"><button type="button" id="qibla-enable" class="feature-primary-button">Enable live compass</button></div><p id="qibla-heading-readout" class="qibla-heading-readout">North-up reference</p><p id="qibla-sensor-status" class="feature-note">True-north bearing is calculated from your location. Live alignment is optional.</p><div class="qibla-accuracy-note">Keep your phone flat and away from magnetic cases or nearby electronics for better sensor readings.</div></div>';
+            pages.tracker.innerHTML = '<div class="feature-panel"><p class="feature-page-intro">A private daily checklist. Your entries stay on this device and can be changed whenever needed.</p><div id="tracker-tools"></div></div>';
+            pages.tasbih.innerHTML = '<div class="feature-panel"><p class="feature-page-intro">A simple, quiet dhikr counter with saved progress and adjustable targets.</p><div id="tasbih-tools"></div></div>';
+            pages.focus.innerHTML = '<div class="feature-panel"><p class="feature-page-intro">A calm timer for Quran reading, learning, or any task you want to give your full attention. Your sessions are saved on this device.</p><div id="focus-tools"></div></div>';
+            function directChildFor(element) {
+                let node = element;
+                while (node && node.parentElement !== main) node = node.parentElement;
+                return node && node.parentElement === main ? node : null;
+            }
+            function addToPage(key, node) {
+                if (node && !node.dataset.appPageAssigned) {
+                    pages[key].appendChild(node);
+                    node.dataset.appPageAssigned = 'true';
+                }
+            }
+
+            // Home contains the header, date tiles, prayer cards, location controls and additional times.
+            originalChildren.forEach(node => {
+                if (
+                    node.id === 'home-section' ||
+                    node.querySelector?.('#gregorian-date') ||
+                    node.id === 'prayer-times-grid' ||
+                    node.querySelector?.('#location-toggle') ||
+                    node.querySelector?.('#imsak-time')
+                ) addToPage('home', node);
+            });
+
+            // Move the two date values into compact side-by-side tiles above Next Prayer.
+            const homeHeader = pages.home.querySelector('#home-section');
+            const datePanel = pages.home.querySelector(':scope > div:has(#gregorian-date)');
+            if (homeHeader && datePanel) {
+                const dateRow = datePanel.firstElementChild;
+                const gregorianValue = datePanel.querySelector('#gregorian-date');
+                const hijriValue = datePanel.querySelector('#hijri-date');
+                const gregorianLabel = gregorianValue?.previousElementSibling;
+                const hijriLabel = hijriValue?.previousElementSibling;
+                const clockBlock = dateRow?.children?.[1];
+                if (dateRow && gregorianValue && hijriValue && gregorianLabel && hijriLabel && clockBlock) {
+                    const tileGrid = document.createElement('div');
+                    tileGrid.className = 'home-date-grid';
+                    const makeTile = (label, value, accent) => {
+                        const tile = document.createElement('div');
+                        tile.className = 'home-date-tile ' + accent;
+                        tile.append(label, value);
+                        return tile;
+                    };
+                    tileGrid.append(
+                        makeTile(gregorianLabel, gregorianValue, 'gregorian-date-tile'),
+                        makeTile(hijriLabel, hijriValue, 'hijri-date-tile')
+                    );
+                    dateRow.replaceChildren(tileGrid, clockBlock);
+                    datePanel.className = 'home-date-panel animate-fade-in';
+                    const countdown = homeHeader.querySelector('#countdown-section');
+                    if (countdown) homeHeader.insertBefore(datePanel, countdown);
+                }
+            }
+
+            // Keep prayer times immediately after the Next Prayer header on Home.
+            const prayerGrid = pages.home.querySelector('#prayer-times-grid');
+            if (homeHeader && prayerGrid && homeHeader.nextElementSibling !== prayerGrid) {
+                homeHeader.after(prayerGrid);
+            }
+            originalChildren.forEach(node => {
+                if (node.id === 'events-section') addToPage('events', node);
+                else if (node.id === 'notifications-section') addToPage('notifications', node);
+                else if (node.id === 'settings-section') addToPage('settings', node);
+                else if (node.tagName === 'FOOTER') addToPage('home', node);
+            });
+
+            // Any remaining structural content stays on Home rather than disappearing.
+            originalChildren.forEach(node => {
+                if (!node.dataset.appPageAssigned) addToPage('home', node);
+                delete node.dataset.appPageAssigned;
+            });
+
+            const fragment = document.createDocumentFragment();
+            pageSpecs.forEach(spec => {
+                const page = pages[spec.key];
+                if (spec.key !== 'home') {
+                    const bar = document.createElement('div');
+                    bar.className = 'app-page-heading';
+                    bar.innerHTML = '<button type="button" class="page-menu-open" aria-label="Open navigation menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg></button><div><p>WIRD</p><h1>' + spec.title + '</h1></div>';
+                    page.insertBefore(bar, page.firstChild);
+                }
+                fragment.appendChild(page);
+            });
+            main.replaceChildren(fragment);
+            document.dispatchEvent(new Event('prayer-times-pages-built'));
+            document.body.classList.remove('pb-24');
+            const bottomNav = document.getElementById('bottom-nav-shell');
+            if (bottomNav) bottomNav.remove();
+
+            // Use the same exact SVG asset and consistent sizing for both brand marks.
+            document.querySelectorAll('.app-logo-image, .side-menu-app-logo').forEach(img => {
+                img.setAttribute('src', 'favicon-v2.svg?v=1');
+                img.removeAttribute('style');
+            });
+        }
+
+        function setActiveNav(pageName) {
+            document.querySelectorAll('.nav-tab').forEach((tab) => {
+                const isActive = tab.dataset.page === pageName;
+                const underline = tab.children[0];
+                const glow = tab.children[1];
+
+                tab.classList.toggle('text-emerald-300', isActive);
+                tab.classList.toggle('text-slate-400', !isActive);
+                tab.setAttribute('aria-current', isActive ? 'page' : 'false');
+
+                if (underline) underline.classList.toggle('opacity-100', isActive);
+                if (underline) underline.classList.toggle('opacity-0', !isActive);
+                if (glow) glow.classList.toggle('opacity-100', isActive);
+                if (glow) glow.classList.toggle('opacity-0', !isActive);
+            });
+        }
+
+        function updateAlertsBadge() {
+            const badge = document.getElementById('alerts-badge');
+            const label = document.getElementById('notif-lbl');
+            const track = document.getElementById('notif-track');
+            const permission = document.getElementById('alerts-permission');
+            const pill = document.getElementById('alerts-status-pill');
+            const notificationsEnabled = localStorage.getItem('it_notifs') === 'true';
+            const state = typeof Notification === 'undefined' ? 'unsupported' : Notification.permission;
+
+            if (badge) {
+                const shouldShow = !notificationsEnabled || state !== 'granted';
+                badge.classList.toggle('scale-0', !shouldShow);
+                badge.classList.toggle('opacity-0', !shouldShow);
+                badge.classList.toggle('scale-100', shouldShow);
+                badge.classList.toggle('opacity-100', shouldShow);
+            }
+
+            if (label) label.textContent = notificationsEnabled ? 'On' : 'Off';
+            if (track) track.dataset.on = notificationsEnabled ? 'true' : 'false';
+            if (pill) {
+                pill.textContent = notificationsEnabled ? 'On' : 'Off';
+                pill.className = notificationsEnabled
+                    ? 'inline-flex items-center rounded-full border border-emerald-400/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300'
+                    : 'inline-flex items-center rounded-full border border-slate-600/40 bg-slate-800/60 px-3 py-1 text-xs font-medium text-slate-300';
+            }
+
+            if (permission) {
+                if (state === 'granted') permission.textContent = 'Notifications are allowed in this browser.';
+                else if (state === 'denied') permission.textContent = 'Notifications are blocked. Enable them in browser settings.';
+                else if (state === 'default') permission.textContent = 'Notifications are available and will ask for permission when enabled.';
+                else permission.textContent = 'This browser does not support notifications.';
+            }
+        }
+
+        function syncActiveTabFromScroll() {
+            const active = document.querySelector('.app-page:not([hidden])');
+            setActiveNav(active?.dataset.appPage || 'home');
+        }
+
+        function showPage(pageName) {
+            const targetId = navSections[pageName];
+            const target = targetId ? document.getElementById(targetId) : null;
+            if (!target) return;
+            const titles = {home:'WIRD — Your Daily Islamic Companion',events:'Events | WIRD',notifications:'Alerts | WIRD',settings:'Settings | WIRD',qibla:'Qibla | WIRD',tracker:'Prayer Tracker | WIRD',tasbih:'Tasbih | WIRD',focus:'Focus Sessions | WIRD'};
+            document.title = titles[pageName] || 'WIRD — Your Daily Islamic Companion';
+            document.querySelectorAll('.app-page').forEach(page => {
+                const active = page === target;
+                page.hidden = !active;
+                page.setAttribute('aria-hidden', active ? 'false' : 'true');
+            });
+            setActiveNav(pageName);
+            document.querySelectorAll('[data-menu-page]').forEach(link => {
+                link.classList.toggle('is-active', link.dataset.menuPage === pageName);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (pageName === 'notifications') updateAlertsBadge();
+        }
+
+        function setupBottomNav() {
+            buildIndependentPages();
+            const navTabs = document.querySelectorAll('.nav-tab');
+            const menu = document.getElementById('side-menu');
+            const backdrop = document.getElementById('side-menu-backdrop');
+            const menuOpen = document.getElementById('side-menu-open');
+            const menuClose = document.getElementById('side-menu-close');
+
+            let lastMenuTrigger = menuOpen;
+            function closeSideMenu(restoreFocus = true) {
+                menu?.classList.remove('is-open');
+                backdrop?.classList.remove('is-visible');
+                if (backdrop) backdrop.hidden = true;
+                if (menu) {
+                    menu.setAttribute('aria-hidden', 'true');
+                    menu.inert = true;
+                }
+                menuOpen?.setAttribute('aria-expanded', 'false');
+                if (restoreFocus) lastMenuTrigger?.focus?.();
+            }
+            function openSideMenu(event) {
+                if (event?.currentTarget) lastMenuTrigger = event.currentTarget;
+                if (menu) {
+                    menu.inert = false;
+                    menu.setAttribute('aria-hidden', 'false');
+                }
+                if (backdrop) backdrop.hidden = false;
+                requestAnimationFrame(() => {
+                    menu?.classList.add('is-open');
+                    backdrop?.classList.add('is-visible');
+                    menuClose?.focus();
+                });
+                menuOpen?.setAttribute('aria-expanded', 'true');
+            }
+            menuOpen?.addEventListener('click', openSideMenu);
+            document.querySelectorAll('.page-menu-open').forEach(button => button.addEventListener('click', openSideMenu));
+            menuClose?.addEventListener('click', closeSideMenu);
+            backdrop?.addEventListener('click', closeSideMenu);
+            menu?.querySelectorAll('[data-menu-page]').forEach((item) => {
+                item.addEventListener('click', () => {
+                    const page = item.dataset.menuPage;
+                    showPage(page);
+                    menu.querySelectorAll('[data-menu-page]').forEach((link) => link.classList.toggle('is-active', link === item));
+                    closeSideMenu(false);
+                });
+            });
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && menu?.classList.contains('is-open')) {
+                    closeSideMenu();
+                    return;
+                }
+                if (event.key === 'Tab' && menu?.classList.contains('is-open')) {
+                    const focusable = [...menu.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])')]
+                        .filter(element => !element.hidden && !element.closest('[hidden]'));
+                    if (!focusable.length) return;
+                    const first = focusable[0], last = focusable[focusable.length - 1];
+                    if (event.shiftKey && document.activeElement === first) {
+                        event.preventDefault();
+                        last.focus();
+                    } else if (!event.shiftKey && document.activeElement === last) {
+                        event.preventDefault();
+                        first.focus();
+                    }
+                }
+            });
+            const locationLabel = document.getElementById('side-menu-location-label');
+            const currentLocation = document.getElementById('current-location');
+            if (locationLabel && currentLocation) {
+                const observer = new MutationObserver(() => { locationLabel.textContent = currentLocation.textContent || 'Current location'; });
+                observer.observe(currentLocation, { childList: true, characterData: true, subtree: true });
+                locationLabel.textContent = currentLocation.textContent || 'Current location';
+            }
+
+            navTabs.forEach((tab) => {
+                tab.addEventListener('click', () => showPage(tab.dataset.page));
+                tab.addEventListener('keydown', (event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        showPage(tab.dataset.page);
+                    }
+                });
+            });
+
+            setActiveNav('home');
+            showPage('home');
+            updateAlertsBadge();
+
+            document.getElementById('notif-row')?.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    document.getElementById('notif-row')?.click();
+                }
+            });
+
+            // Independent pages do not use scroll-position navigation.
+            window.addEventListener('storage', (event) => {
+                if (event.key === 'it_notifs') updateAlertsBadge();
+            });
+        }
+
+        window.showPage = showPage;
+        window.updateAlertsBadge = updateAlertsBadge;
+        window.addEventListener('DOMContentLoaded', setupBottomNav);
+    </script>
+
+    <!-- JavaScript -->
+    <script src="script.js?v=6"></script>
+    <script src="motion.js"></script>
+    <script src="features.js?v=3"></script>
+<script src="wird-quran.js?v=18" defer></script>
+</body>
+</html>

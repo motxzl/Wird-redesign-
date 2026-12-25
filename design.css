@@ -1,0 +1,25 @@
+/* Home screen hierarchy: brand, next prayer, Quran, dates. Loaded last. */
+#countdown-section.pt-next-prayer-card{min-height:0!important;padding:22px 20px!important}
+#countdown-section .pt-countdown-content{min-height:0!important}
+#countdown-section .pt-countdown-content>*{margin-top:0!important}
+#countdown-section .pt-countdown-content{display:flex;flex-direction:column;gap:10px}
+#countdown-section .pt-countdown-content>:last-child:not(#countdown){align-self:flex-start}
+#countdown-section .pt-countdown-kicker,#countdown-section .pt-countdown-label,#countdown-section .pt-countdown-units small,#countdown-section .pt-countdown-units span{text-transform:none!important;letter-spacing:.01em!important}
+#countdown-section .pt-next-prayer-name{font-size:clamp(1.9rem,9vw,3rem)!important;line-height:1.1!important}
+#home-section .wird-home-quran-link{margin:12px 0 0!important;width:100%}
+.wird-dates{padding:14px 18px!important;margin-bottom:20px!important;border-radius:18px!important;box-shadow:none!important}
+.wird-dates>div{display:block!important}
+.wird-dates>div>div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;grid-auto-flow:column;grid-template-rows:auto auto;text-align:start!important;margin:0!important;border:0!important;padding:0!important}
+.wird-dates>div>div:first-child p{margin:0!important;padding:0!important;border:0!important;font-size:.95rem!important;line-height:1.4!important;text-transform:none!important;letter-spacing:0!important}
+.wird-dates>div>div:first-child p:nth-child(odd){font-size:.75rem!important;opacity:.7}
+.wird-dates>div>div:last-child{display:none!important}
+:focus-visible{outline:2px solid #9fb9d2;outline-offset:3px}
+#home-section .home-date-panel{padding:14px 18px!important;margin:12px 0 0!important;min-height:0!important}
+#home-section .home-date-panel>div{display:block!important}
+#home-section .home-date-panel>div>div:last-child:not(.home-date-grid){display:none!important}
+#home-section .home-date-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:16px;text-align:start!important;margin:0!important}
+#home-section .home-date-tile{border:0!important;padding:0!important;margin:0!important}
+#home-section .home-date-tile p{margin:0!important;font-size:.92rem!important;line-height:1.4!important;text-transform:none!important;letter-spacing:0!important}
+#home-section .home-date-tile p:first-child{font-size:.75rem!important;opacity:.7}
+#home-section .home-date-tile p:first-child{letter-spacing:0!important}
+#app-page-home .wird-home-quran-link{width:100%;margin:12px 0 16px}

@@ -1,0 +1,26 @@
+{
+  "name": "WIRD — ورد",
+  "short_name": "WIRD",
+  "description": "Prayer times, Quran, recitations, Qibla and daily worship in one calm companion.",
+  "id": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#08131f",
+  "theme_color": "#101b2c",
+  "orientation": "any",
+  "scope": "./",
+  "lang": "en",
+  "categories": [
+    "lifestyle",
+    "utilities",
+    "religion"
+  ],
+  "icons": [
+    {
+      "src": "icons/app-icon.svg?v=7",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

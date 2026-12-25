@@ -1,0 +1,328 @@
+/* ============================================================================
+   WIRD — polish layer
+   Loaded last. Adds no structure: every rule here changes paint, motion or
+   type only, so nothing in the layout moves.
+
+   Rules of the layer:
+     1. one easing curve        --pt-ease
+     2. one duration scale      --pt-dur-1 .. --pt-dur-4
+     3. animate transform + opacity only (never width/height/top/left)
+     4. one material            --pt-tint / --pt-sheen / --pt-elev
+   ========================================================================== */
+
+:root{
+  /* motion */
+  --pt-ease:cubic-bezier(.2,.75,.25,1);
+  --pt-dur-1:110ms;   /* press feedback — must feel instant */
+  --pt-dur-2:190ms;   /* hover / state change */
+  --pt-dur-3:300ms;   /* enter, switch, reveal */
+  --pt-dur-4:520ms;   /* ambient, phase change */
+
+  /* one material: the tint is the theme ink at a fixed strength, so the same
+     recipe reads as glass on dark palettes and as paper on light ones */
+  --pt-tint-a1:9%;--pt-tint-a2:3%;--pt-tint-a3:14%;
+  --pt-tint-1:color-mix(in srgb,var(--pt-ink) var(--pt-tint-a1),transparent);
+  --pt-tint-2:color-mix(in srgb,var(--pt-ink) var(--pt-tint-a2),transparent);
+  --pt-tint-3:color-mix(in srgb,var(--pt-ink) var(--pt-tint-a3),transparent);
+  --pt-surface:linear-gradient(158deg,var(--pt-tint-1),var(--pt-tint-2));
+
+  /* one depth ramp */
+  --pt-contact:.14;
+  --pt-sheen:inset 0 1px 0 rgba(255,255,255,.055);
+  --pt-sheen-strong:inset 0 1px 0 rgba(255,255,255,.10);
+  --pt-elev-1:0 1px 1px rgba(0,0,0,var(--pt-contact)),0 12px 26px -16px var(--pt-shadow);
+  --pt-elev-2:0 1px 2px rgba(0,0,0,var(--pt-contact)),0 22px 48px -24px var(--pt-shadow);
+  --pt-elev-3:0 2px 4px rgba(0,0,0,var(--pt-contact)),0 40px 84px -34px var(--pt-shadow);
+  --pt-hairline:0 0 0 1px color-mix(in srgb,var(--pt-accent) 16%,transparent);
+}
+
+/* light palettes: paper, not glass — a third of the tint and a cool shadow */
+html[data-theme="light"],body[data-theme="light"],
+html[data-theme="sand"],body[data-theme="sand"]{
+  --pt-tint-a1:3%;--pt-tint-a2:1%;--pt-tint-a3:6%;
+  --pt-contact:.05;
+  --pt-shadow:rgba(48,78,103,.16);
+  --pt-sheen:inset 0 1px 0 rgba(255,255,255,.85);
+  --pt-sheen-strong:inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+/* ============================================================================
+   1 · MOTION BASE — every interactive surface shares the curve and the scale
+   ========================================================================== */
+
+#side-menu-open,
+.page-menu-open,
+#location-toggle,
+#detect-location,
+#manual-location,
+#retry-button,
+#test-notification-button,
+#install-button,
+.side-menu-link,
+.side-menu-close,
+#wird-home-quran-link,
+.pt-cycle-pill,
+#app-page-settings button,
+#app-page-notifications button{
+  transition:
+    transform var(--pt-dur-1) var(--pt-ease),
+    background-color var(--pt-dur-2) var(--pt-ease),
+    border-color var(--pt-dur-2) var(--pt-ease),
+    color var(--pt-dur-2) var(--pt-ease),
+    box-shadow var(--pt-dur-2) var(--pt-ease) !important;
+}
+
+/* press: short, physical, and only on transform */
+#side-menu-open:active,
+#side-menu-open.is-pressed,
+#location-toggle:active,
+#location-toggle.is-pressed,
+#detect-location:active,
+#detect-location.is-pressed,
+#manual-location:active,
+#manual-location.is-pressed,
+#retry-button:active,
+#test-notification-button:active,
+.side-menu-link:active,
+.side-menu-link.is-pressed,
+.side-menu-close:active,
+.pt-cycle-pill:active{
+  transform:scale(.965) !important;
+}
+
+/* these two carry a translate in their resting transform — compose, don't replace */
+#install-button:active,
+#install-button.is-pressed{transform:translateX(-50%) scale(.96) !important}
+.page-menu-open:active,
+.page-menu-open.is-pressed{transform:translateY(-50%) scale(.94) !important}
+
+/* ============================================================================
+   2 · THE PRAYER GRID — quicker lift, deeper settle
+   ========================================================================== */
+
+#app-page-home .prayer-card{
+  background:var(--pt-surface) !important;
+  box-shadow:var(--pt-sheen),var(--pt-elev-1) !important;
+  transition:
+    transform var(--pt-dur-2) var(--pt-ease),
+    box-shadow var(--pt-dur-2) var(--pt-ease),
+    background-color var(--pt-dur-2) var(--pt-ease) !important;
+  will-change:transform;
+  -webkit-tap-highlight-color:transparent;
+}
+#app-page-home .prayer-card:hover{
+  transform:translateY(-4px) !important;
+  background:linear-gradient(158deg,var(--pt-tint-3),var(--pt-tint-2)) !important;
+  box-shadow:var(--pt-sheen),var(--pt-elev-2),var(--pt-hairline) !important;
+}
+#app-page-home .prayer-card:active,
+#app-page-home .prayer-card.is-pressed{
+  transform:translateY(-1px) scale(.995) !important;
+  transition-duration:var(--pt-dur-1) !important;
+  box-shadow:var(--pt-sheen),var(--pt-elev-1) !important;
+}
+#app-page-home .prayer-card.current,
+#app-page-home .prayer-card.active{
+  background:linear-gradient(125deg,color-mix(in srgb,var(--pt-accent) 20%,transparent),var(--pt-tint-2)) !important;
+  box-shadow:inset 3px 0 var(--pt-accent-2),var(--pt-sheen-strong),var(--pt-elev-2) !important;
+}
+#app-page-home .prayer-card.current:hover,
+#app-page-home .prayer-card.active:hover{
+  background:linear-gradient(125deg,color-mix(in srgb,var(--pt-accent) 26%,transparent),var(--pt-tint-2)) !important;
+  box-shadow:inset 3px 0 var(--pt-accent-2),var(--pt-sheen-strong),var(--pt-elev-2),0 0 0 1px color-mix(in srgb,var(--pt-accent) 30%,transparent) !important;
+}
+/* the icon tile reads as inlaid glass, not a second card */
+#app-page-home .prayer-card .w-12{
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--pt-ink) 12%,transparent),
+             inset 0 -1px 0 rgba(0,0,0,.16) !important;
+}
+
+/* ============================================================================
+   3 · HERO — the one card that is allowed to sit above the rest
+   ========================================================================== */
+
+#countdown-section.pt-cinematic-hero{
+  /* the hero keeps its own shadow from index.html; this only adds the accent
+     ring and the glow on top of it, never replaces it */
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.09),
+    0 26px 70px var(--pt-shadow),
+    0 0 0 1px color-mix(in srgb,var(--pt-accent) 13%,transparent),
+    0 0 120px -40px color-mix(in srgb,var(--pt-accent) 34%,transparent) !important;
+}
+#countdown-section .pt-scene-label{
+  color:color-mix(in srgb,var(--pt-ink-2) 58%,transparent) !important;
+  transition:opacity var(--pt-dur-3) var(--pt-ease) !important;
+}
+#countdown-section .pt-countdown-location{
+  color:color-mix(in srgb,var(--pt-ink-2) 72%,transparent) !important;
+}
+/* the secondary sky drawing is now a glow and a horizon, not a second moon */
+#countdown-section .pt-celestial-disc{display:none !important}
+
+/* ============================================================================
+   4 · PANELS — date, location and additional times use the same material
+   ========================================================================== */
+
+#app-page-home>.bg-white\/5,
+#app-page-home>section.bg-white\/5,
+#app-page-home>.home-date-panel,
+#app-page-home>div:has(#location-toggle),
+#app-page-home>div:has(#imsak-time){
+  background:var(--pt-surface) !important;
+  box-shadow:var(--pt-sheen),var(--pt-elev-1) !important;
+}
+#app-page-home>.home-date-layout>div:last-child,
+#app-page-home .home-date-layout>div:last-child{
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--pt-ink) 7%,transparent) !important;
+}
+/* the time tile inside the date panel is the one raised surface there */
+#app-page-home #current-time{
+  font-family:"IBM Plex Mono","Sora",ui-monospace,monospace !important;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+
+/* ============================================================================
+   5 · TYPE — numerals share one optical rhythm, Arabic is never tracked
+   ========================================================================== */
+
+.pt-time-unit b,
+#countdown,
+#app-page-home [id$="-time"],
+#app-page-home [id$="-countdown"],
+#app-page-events [id$="-countdown"]{
+  font-variant-numeric:tabular-nums lining-nums;
+  font-feature-settings:"tnum" 1,"lnum" 1;
+}
+#countdown{line-height:.98 !important}
+/* colons: quieter, so the digits carry the eye (their lift is already right) */
+.pt-countdown-units>i{
+  opacity:.5 !important;
+  transition:opacity var(--pt-dur-3) var(--pt-ease);
+}
+
+/* Arabic script must never be letter-spaced: it breaks the joins */
+.home-brand-subtitle,
+.font-arabic,
+[dir="rtl"],
+[lang="ar"],
+.wird-ayah-text{
+  letter-spacing:0 !important;
+  font-kerning:normal;
+}
+/* the label above the numerals: one tracking value everywhere */
+.pt-countdown-label,
+.pt-time-unit small,
+.pt-countdown-kicker{
+  letter-spacing:.18em !important;
+}
+.pt-time-unit small{color:color-mix(in srgb,var(--pt-ink-2) 62%,transparent) !important}
+
+/* prayer card time: when it wraps, the two lines stack to the right on purpose */
+#app-page-home .prayer-card [id$="-time"]{
+  text-align:right;
+  line-height:1.1 !important;
+  text-wrap:balance;
+}
+#app-page-home .prayer-card [id$="-time"]:empty{display:none}
+
+/* prayer time on one line — at phone width Dhuhr, Sunrise and Maghrib wrapped
+   to two lines while the rest stayed on one, so the six cards read uneven.
+   Shrink the numeral instead of letting it break. */
+@media (max-width:480px){
+  #app-page-home .prayer-card [id$="-time"]{
+    white-space:nowrap !important;
+    font-size:clamp(12px,3.6vw,15px) !important;
+    font-variant-numeric:tabular-nums lining-nums;
+    font-feature-settings:"tnum" 1,"lnum" 1;
+  }
+}
+
+/* ============================================================================
+   6 · MICRO-INTERACTIONS
+   ========================================================================== */
+
+/* digit tick — the countdown and the clock read as machinery, not text */
+@keyframes pt-digit-tick{
+  from{transform:translateY(-.14em);opacity:.35}
+  to{transform:translateY(0);opacity:1}
+}
+.pt-time-unit b.pt-tick,
+#current-time.pt-tick{
+  animation:pt-digit-tick var(--pt-dur-3) var(--pt-ease) both;
+}
+
+/* page switch — left entirely to app.css's own appPageEnter (.28s ease, 7px
+   rise). Overriding animation-name here would replace that animation rather
+   than tune it, so this layer does not touch it at all. */
+
+/* cards arrive in sequence, once, on first paint */
+@keyframes pt-card-in{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+html.pt-motion #prayer-times-grid .prayer-card{
+  animation:pt-card-in var(--pt-dur-3) var(--pt-ease) both;
+  animation-delay:calc(var(--i,0) * 40ms);
+}
+
+/* drawer: the panel slides on the shared curve, the links follow it in */
+.side-menu-panel{
+  transition:transform var(--pt-dur-3) var(--pt-ease),visibility var(--pt-dur-3) var(--pt-ease) !important;
+}
+.side-menu-backdrop{
+  transition:opacity var(--pt-dur-3) var(--pt-ease) !important;
+}
+@keyframes pt-menu-in{
+  from{opacity:0;transform:translateX(14px)}
+  to{opacity:1;transform:translateX(0)}
+}
+.side-menu-panel.is-open .side-menu-link{
+  animation:pt-menu-in var(--pt-dur-3) var(--pt-ease) both;
+}
+.side-menu-panel.is-open .side-menu-link:nth-child(1){animation-delay:30ms}
+.side-menu-panel.is-open .side-menu-link:nth-child(2){animation-delay:60ms}
+.side-menu-panel.is-open .side-menu-link:nth-child(3){animation-delay:90ms}
+.side-menu-panel.is-open .side-menu-link:nth-child(4){animation-delay:120ms}
+.side-menu-panel.is-open .side-menu-link:nth-child(5){animation-delay:150ms}
+.side-menu-panel.is-open .side-menu-link:nth-child(6){animation-delay:180ms}
+.side-menu-panel.is-open .side-menu-link:nth-child(7){animation-delay:210ms}
+.side-menu-panel.is-open .side-menu-link:nth-child(8){animation-delay:240ms}
+
+/* focus ring follows the palette instead of a fixed silver */
+:focus-visible{
+  outline:2px solid color-mix(in srgb,var(--pt-accent) 78%,transparent) !important;
+  outline-offset:3px;
+}
+
+/* ============================================================================
+   7 · REDUCED MOTION — nothing moves, everything still works
+   ========================================================================== */
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto !important}
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-delay:0ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    transition-delay:0ms !important;
+  }
+  #app-page-home .prayer-card:hover,
+  #app-page-home .prayer-card:active,
+  #side-menu-open:active,
+  #location-toggle:active,
+  #detect-location:active,
+  #manual-location:active,
+  .side-menu-link:active,
+  .pt-cycle-pill:active{transform:none !important}
+  #install-button:active{transform:translateX(-50%) !important}
+  .page-menu-open:active{transform:translateY(-50%) !important}
+  .pt-time-unit b.pt-tick,
+  #current-time.pt-tick{animation:none !important}
+}
+/* Accessible control contrast and readable preset labels. */
+#notif-sound-style{color-scheme:dark;color:#f8fafc!important;background-color:#0f172a!important}
+#notif-sound-style option{color:#f8fafc;background:#0f172a}
+.tasbih-presets button span{color:#c5d5e2!important}
+body[data-theme] .tasbih-presets button span{color:var(--pt-ink-2)!important}

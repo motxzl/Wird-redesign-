@@ -1,0 +1,416 @@
+.wird-quran-page{max-width:1180px;margin:0 auto;padding:clamp(18px,4vw,38px) 16px 120px;color:var(--pt-ink)}.wird-quran-head,.wird-reader-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.wird-kicker{font-size:10px;letter-spacing:.18em;font-weight:800;color:var(--pt-accent)}.wird-quran-head h1{font-size:clamp(28px,5vw,42px);font-weight:800;margin:8px 0 3px}.wird-quran-head p,.wird-reader-top p{color:var(--pt-muted-ink);font-size:13px}.wird-back,.wird-bookmark{border:1px solid var(--pt-line);background:var(--pt-card);color:var(--pt-ink);border-radius:12px;padding:10px 14px;font-size:12px}.wird-quran-tools{display:grid;grid-template-columns:1fr minmax(190px,260px);gap:10px;margin:24px 0}.wird-quran-tools input,.wird-quran-tools select{width:100%;padding:13px 14px;border:1px solid var(--pt-line);border-radius:13px;background:var(--pt-card);color:var(--pt-ink);outline:none}.wird-quran-layout{display:grid;grid-template-columns:minmax(240px,330px) 1fr;gap:16px;align-items:start}.wird-surah-list,.wird-reader{border:1px solid var(--pt-line);border-radius:20px;background:var(--pt-panel);overflow:hidden}.wird-surah-list{max-height:68vh;overflow:auto;padding:8px}.wird-surah-item{width:100%;display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;text-align:start;padding:11px 9px;border-radius:12px;color:var(--pt-ink);background:transparent}.wird-surah-item.active,.wird-surah-item:hover{background:color-mix(in srgb,var(--pt-accent) 13%,var(--pt-card))}.wird-surah-number{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--pt-line);border-radius:9px;font:600 11px 'IBM Plex Mono',monospace}.wird-surah-item b,.wird-surah-item small{display:block}.wird-surah-item b{font-size:12px}.wird-surah-item small{font-size:10px;color:var(--pt-muted-ink);margin-top:3px}.wird-surah-item strong{font-family:'Noto Naskh Arabic','Amiri',serif;font-size:17px}.wird-reader{padding:clamp(16px,3vw,28px)}.wird-reader-top{padding-bottom:16px;border-bottom:1px solid var(--pt-line)}.wird-reader-top h2{font-size:22px;font-weight:750;margin:5px 0}.wird-verses{padding:20px 0;max-height:58vh;overflow:auto}.wird-ayah{display:flex;align-items:flex-start;gap:12px;padding:14px 6px;border-bottom:1px solid var(--pt-line)}.wird-ayah-text{flex:1;text-align:right;font-family:'Noto Naskh Arabic','Amiri',serif;font-size:clamp(23px,3vw,31px);line-height:2.1;color:var(--pt-ink)}.wird-ayah-num{flex:none;width:27px;height:27px;border:1px solid var(--pt-line);border-radius:50%;display:grid;place-items:center;font:11px 'IBM Plex Mono',monospace;color:var(--pt-accent)}.wird-audio-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px;margin-top:16px;border:1px solid var(--pt-line);border-radius:18px;background:var(--pt-panel)}.wird-audio-bar strong{display:block;margin-top:5px;font-size:13px}.wird-audio-bar audio{width:min(100%,430px);height:38px}.wird-source-note,.wird-empty,.wird-loading{font-size:12px;color:var(--pt-muted-ink);line-height:1.8;padding:12px}@media(max-width:760px){.wird-quran-layout{grid-template-columns:1fr}.wird-surah-list{max-height:260px}.wird-quran-tools{grid-template-columns:1fr}.wird-reader{padding:14px}.wird-audio-bar audio{width:100%}}
+.wird-home-quran-link{width:100%;display:flex;align-items:center;gap:13px;text-align:start;padding:15px 17px;margin:8px 0 18px;border:1px solid color-mix(in srgb,var(--pt-accent) 36%,var(--pt-line));border-radius:17px;background:linear-gradient(115deg,color-mix(in srgb,var(--pt-accent) 15%,var(--pt-panel)),var(--pt-card));color:var(--pt-ink);box-shadow:0 12px 30px var(--pt-shadow)}.wird-home-quran-link>span:first-child{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:color-mix(in srgb,var(--pt-accent) 16%,var(--pt-card));font-size:24px;color:var(--pt-accent)}.wird-home-quran-link>span:nth-child(2){flex:1}.wird-home-quran-link b,.wird-home-quran-link small{display:block}.wird-home-quran-link b{font-size:13px}.wird-home-quran-link small{margin-top:3px;font-size:11px;color:var(--pt-muted-ink)}.wird-home-quran-link>span:last-child{font-size:19px;color:var(--pt-accent)}
+/* Mobile reader performance and Arabic glyph coverage */
+.wird-surah-item strong,.wird-ayah-text{font-family:"Noto Naskh Arabic","Amiri",serif!important;font-synthesis:none}
+.wird-surah-item{content-visibility:auto;contain-intrinsic-size:auto 54px}
+.wird-ayah{content-visibility:auto;contain-intrinsic-size:auto 96px}
+@media(max-width:760px){
+ .wird-quran-page{scroll-behavior:auto;overflow-anchor:auto}
+ .wird-surah-list{max-height:260px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+ .wird-verses{max-height:none;overflow:visible;contain:layout style}
+ .wird-reader{overflow:visible}
+ .wird-ayah-text{font-size:clamp(24px,6vw,31px);line-height:1.95}
+}
+
+
+/* Mobile reader polish: native page scrolling, full Arabic glyph coverage, low-cost rendering. */
+.wird-surah-item strong,.wird-ayah-text{font-family:"Amiri Quran","Amiri","Noto Naskh Arabic",serif!important;font-synthesis:none;font-kerning:normal}
+.wird-quran-page,.wird-quran-page *{scroll-behavior:auto!important}
+.wird-surah-item,.wird-ayah{content-visibility:visible!important;contain:none!important;}
+.wird-reader,.wird-verses{transform:none!important;filter:none!important;}
+@media(max-width:760px){
+ html:has(.wird-quran-page:not([hidden])){scroll-behavior:auto!important}
+ .wird-quran-page{overflow:visible!important;touch-action:pan-y;}
+ .wird-surah-list{max-height:220px!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;}
+ .wird-reader{overflow:visible!important;}
+ .wird-verses{max-height:none!important;overflow:visible!important;contain:none!important;}
+ .wird-ayah{content-visibility:visible!important;contain:none!important;}
+}
+
+/* Final mobile Quran readability and scroll pass */
+.wird-surah-item strong{font-family:serif!important;font-size:19px!important;line-height:1.8;font-weight:700;unicode-bidi:isolate}
+.wird-ayah-text{font-family:serif!important}
+.wird-quran-page,.wird-quran-page *{scroll-behavior:auto!important}
+@media(max-width:760px){
+ .wird-surah-list{max-height:none!important;overflow:visible!important;overscroll-behavior:auto!important;-webkit-overflow-scrolling:auto!important;touch-action:pan-y!important}
+ .wird-surah-item{min-height:58px}
+ .wird-quran-page{padding-bottom:48px}
+}
+/* Compact Mushaf reader */
+.wird-quran-tools{display:grid;grid-template-columns:minmax(120px,1fr) minmax(170px,240px);gap:10px;margin:18px auto 22px;max-width:900px}
+.wird-quran-tools input,.wird-quran-tools select{min-width:0;width:100%;font-size:14px;padding:12px 14px;border-radius:12px}
+.wird-mushaf{max-width:820px;margin:0 auto}
+.wird-mushaf-frame{position:relative;min-height:660px;padding:28px clamp(18px,5vw,58px) 20px;background:#f4ecd7;color:#24344a;border:1px solid #bfae83;border-radius:5px;box-shadow:0 18px 50px rgba(0,0,0,.28),inset 0 0 0 5px #f4ecd7,inset 0 0 0 7px #c4ae7c,inset 0 0 0 9px #f4ecd7;display:flex;flex-direction:column}
+.wird-mushaf-frame:before,.wird-mushaf-frame:after{content:"۞";position:absolute;color:#9a7a42;font-size:22px;top:12px}
+.wird-mushaf-frame:before{left:17px}.wird-mushaf-frame:after{right:17px}
+.wird-mushaf-top{display:flex;justify-content:center;align-items:center;gap:18px;color:#987744;font-size:13px;letter-spacing:.14em;border-bottom:1px solid #cbb98e;padding:0 0 12px}
+.wird-mushaf-surah{text-align:center;font-family:"Amiri","Noto Naskh Arabic",serif;font-size:29px;font-weight:700;color:#263b55;margin:17px 0 0}
+.wird-mushaf-meta{text-align:center;color:#76684e;font-size:12px;margin:3px 0 14px}
+.wird-verses{flex:1;max-height:none!important;overflow:visible!important;padding:12px 0 22px;text-align:justify;text-align-last:center;direction:rtl;font-family:"Amiri","Noto Naskh Arabic",serif;font-size:clamp(23px,3vw,29px);line-height:2.55;color:#1f2e42}
+.wird-ayah-text{display:inline;font-family:"Amiri","Noto Naskh Arabic",serif!important;font-size:inherit;line-height:inherit}
+.wird-ayah-num{display:inline-grid;place-items:center;vertical-align:middle;width:27px;height:27px;margin:0 5px;color:#8c6d37;border:1px solid #bba77a;border-radius:50%;font-family:serif;font-size:13px;line-height:1}
+.wird-mushaf-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #cbb98e;padding-top:12px;color:#76684e;font-size:12px}
+.wird-mushaf-footer button{border:1px solid #cbb98e;border-radius:9px;background:transparent;color:#344760;padding:8px 13px}
+.wird-mushaf-footer button:disabled{opacity:.35}
+.wird-audio-bar{max-width:820px;margin:16px auto 0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}
+.wird-audio-info{min-width:0}.wird-audio-info strong{display:block;overflow-wrap:anywhere}
+.wird-play-audio{border:1px solid var(--pt-line);border-radius:12px;background:var(--pt-card);color:var(--pt-ink);padding:11px 15px;font-weight:700}
+.wird-audio-bar audio{grid-column:1/-1;width:100%;max-width:none}
+@media(max-width:760px){
+ .wird-quran-tools{grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+ .wird-quran-tools input{grid-column:1/-1}
+ .wird-mushaf-frame{min-height:68vh;padding:25px 20px 16px;border-radius:3px}
+ .wird-mushaf-surah{font-size:26px}
+ .wird-verses{font-size:25px;line-height:2.35;padding:10px 0 20px}
+ .wird-ayah-num{width:24px;height:24px;font-size:12px;margin:0 3px}
+ .wird-audio-bar{grid-template-columns:1fr auto;padding:14px}
+ .wird-play-audio{font-size:12px;padding:10px}
+}
+
+/* Search suggestions + lean interaction */
+.wird-search-wrap{position:relative;min-width:0;z-index:5}
+.wird-search-wrap input{width:100%}
+.wird-surah-suggestions{position:absolute;top:calc(100% + 6px);left:0;right:0;max-height: min(55vh,390px);overflow:auto;background:var(--pt-panel,#14263d);border:1px solid var(--pt-line);border-radius:14px;box-shadow:0 16px 36px rgba(0,0,0,.28);padding:6px;z-index:30}
+.wird-surah-suggestions[hidden]{display:none}
+.wird-suggestion{display:grid;width:100%;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;text-align:left;padding:10px;border:0;border-radius:9px;background:transparent;color:var(--pt-ink);cursor:pointer}
+.wird-suggestion:active,.wird-suggestion:hover{background:color-mix(in srgb,var(--pt-accent) 14%,transparent)}
+.wird-suggestion-num{width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--pt-line);border-radius:8px;font-size:11px}
+.wird-suggestion b,.wird-suggestion small{display:block}.wird-suggestion b{font-size:13px}.wird-suggestion small{font-size:10px;color:var(--pt-muted-ink);margin-top:2px}
+.wird-suggestion strong{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:17px}
+.wird-no-suggestions{padding:12px;color:var(--pt-muted-ink);font-size:12px}
+.wird-quran-tools{align-items:start}
+.wird-quran-tools select{min-width:0}
+
+/* Quran visual themes: default pure black, with user-selectable surfaces */
+.wird-quran-page{--mushaf-bg:#050608;--mushaf-ink:#f4f2ec;--mushaf-muted:#a7a9b1;--mushaf-border:#343741;--mushaf-accent:#a8b9d4}
+.wird-quran-page[data-mushaf-theme="midnight"]{--mushaf-bg:#101d31;--mushaf-ink:#eef3fc;--mushaf-muted:#aab8cc;--mushaf-border:#344761;--mushaf-accent:#9bbde8}
+.wird-quran-page[data-mushaf-theme="paper"]{--mushaf-bg:#f4ecd7;--mushaf-ink:#24344a;--mushaf-muted:#76684e;--mushaf-border:#bfae83;--mushaf-accent:#987744}
+.wird-mushaf-frame{background:var(--mushaf-bg)!important;color:var(--mushaf-ink)!important;border-color:var(--mushaf-border)!important;box-shadow:0 18px 50px rgba(0,0,0,.28),inset 0 0 0 5px var(--mushaf-bg),inset 0 0 0 7px var(--mushaf-border),inset 0 0 0 9px var(--mushaf-bg)!important;transition:background .2s,color .2s,border-color .2s}
+.wird-mushaf-top,.wird-mushaf-footer{color:var(--mushaf-muted)!important;border-color:var(--mushaf-border)!important}
+.wird-mushaf-surah{color:var(--mushaf-ink)!important}
+.wird-mushaf-meta{color:var(--mushaf-muted)!important}
+.wird-verses{color:var(--mushaf-ink)!important}
+.wird-ayah-num{color:var(--mushaf-accent)!important;border-color:var(--mushaf-border)!important}
+.wird-mushaf-footer button{color:var(--mushaf-ink)!important;border-color:var(--mushaf-border)!important}
+.wird-mushaf-frame:before,.wird-mushaf-frame:after{color:var(--mushaf-accent)!important}
+.wird-reader-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:820px;margin:0 auto 9px;color:var(--pt-muted-ink);font-size:12px}
+#wird-theme-toggle{border:1px solid var(--pt-line);border-radius:11px;background:var(--pt-card);color:var(--pt-ink);padding:9px 13px;font-size:12px}
+#wird-theme-toggle b{margin-inline-start:8px;color:var(--pt-accent)}
+/* Prominent player above the Mushaf */
+.wird-audio-bar{max-width:820px;margin:0 auto 18px!important;padding:14px 16px!important;display:grid!important;grid-template-columns:1fr!important;gap:12px!important;border:1px solid var(--pt-line)!important;border-radius:18px!important;background:linear-gradient(135deg,var(--pt-panel),var(--pt-card))!important;box-shadow:0 12px 28px rgba(0,0,0,.16)}
+.wird-audio-head{display:flex;align-items:center;gap:12px;min-width:0}
+.wird-audio-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--pt-accent) 16%,var(--pt-panel));color:var(--pt-accent);font-size:23px}
+.wird-audio-info{min-width:0}.wird-audio-info strong{display:block;font-size:14px;color:var(--pt-ink);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wird-audio-info small{display:block;color:var(--pt-muted-ink);font-size:11px;margin-top:3px}
+.wird-audio-controls{display:flex;align-items:center;gap:12px}
+.wird-play-audio{min-width:116px;display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0!important;border-radius:12px!important;background:var(--pt-accent)!important;color:#07111e!important;padding:12px 16px!important;font-size:13px;font-weight:800;box-shadow:0 5px 15px rgba(0,0,0,.18)}
+.wird-play-audio span{font-size:15px}
+.wird-audio-bar audio{flex:1;min-width:0;width:100%;height:40px;grid-column:auto!important;accent-color:var(--pt-accent)}
+@media(max-width:760px){
+ .wird-audio-bar{position:sticky;top:8px;z-index:12;margin:0 0 16px!important;padding:12px!important;backdrop-filter:blur(16px)}
+ .wird-audio-controls{gap:8px}
+ .wird-play-audio{min-width:104px;padding:11px 12px!important}
+ .wird-audio-bar audio{height:36px}
+ .wird-reader-toolbar{margin-bottom:8px}
+}
+
+/* Contrast follows the selected Mushaf surface, including the clickable ayah text. */
+.wird-mushaf-frame,.wird-mushaf-frame .wird-mushaf-surah,.wird-mushaf-frame .wird-verses,.wird-mushaf-frame .wird-ayah-text{color:var(--mushaf-ink)!important}
+.wird-mushaf-frame .wird-ayah-text{display:inline;border:0;background:transparent;padding:0;margin:0;font:inherit;line-height:inherit;text-align:inherit;cursor:pointer;border-radius:6px;transition:background .15s ease}
+.wird-mushaf-frame .wird-ayah-text:focus-visible{outline:2px solid var(--mushaf-accent);outline-offset:3px}
+.wird-mushaf-frame .wird-ayah-text.is-playing{background:color-mix(in srgb,var(--mushaf-accent) 20%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--mushaf-accent) 20%,transparent)}
+.wird-audio-controls{display:block!important}
+.wird-player{display:grid;gap:10px;width:100%;min-width:0}
+.wird-player-top{display:flex;align-items:center;gap:12px}
+.wird-player-top>button:not(.wird-play-audio){width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--pt-line);border-radius:12px;background:var(--pt-panel);color:var(--pt-ink);font-size:17px}
+.wird-play-audio{width:46px;min-width:46px;height:46px;padding:0!important;border-radius:50%!important;font-size:20px!important}
+.wird-player-current{margin-inline-start:auto;color:var(--pt-muted-ink);font-size:12px;white-space:nowrap}
+.wird-player-seek{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;align-items:center;gap:9px;color:var(--pt-muted-ink);font:11px 'IBM Plex Mono',monospace}
+#wird-audio-seek{width:100%;height:5px;accent-color:var(--pt-accent);cursor:pointer}
+#wird-audio{display:none}
+.wird-audio-status{font-size:11px}
+@media(max-width:760px){.wird-player-top{gap:9px}.wird-player-current{font-size:11px}}
+
+/* Playback mode switch, corrected pause control and full-width/zoom Mushaf */
+.wird-audio-modes{display:flex;gap:6px;padding:4px;border:1px solid var(--pt-line);border-radius:13px;background:var(--pt-card);width:max-content;max-width:100%}
+.wird-audio-modes button{border:0;border-radius:9px;padding:9px 15px;background:transparent;color:var(--pt-muted-ink);font-size:12px;font-weight:700;cursor:pointer}
+.wird-audio-modes button.is-active{background:var(--pt-accent);color:#07111e;box-shadow:0 3px 10px rgba(0,0,0,.14)}
+.wird-player-top>button:disabled{opacity:.35;cursor:not-allowed}
+.wird-play-audio{min-width:52px!important;width:auto!important;height:46px;padding:0 15px!important;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+.wird-play-audio span{font-size:17px}
+.wird-mushaf-zoom{display:flex;justify-content:center;align-items:center;gap:9px;padding:9px 0;color:var(--mushaf-muted);border-bottom:1px solid var(--mushaf-border)}
+.wird-mushaf-zoom button{min-width:34px;height:30px;border:1px solid var(--mushaf-border);border-radius:8px;background:transparent;color:var(--mushaf-ink);font-weight:700}
+#wird-zoom-label{font:11px 'IBM Plex Mono',monospace;min-width:42px;text-align:center}
+#wird-mushaf-wide{padding:0 12px;font-size:11px}
+.wird-mushaf-frame .wird-verses{font-size:calc(clamp(23px,3vw,29px)*var(--mushaf-zoom,1))!important}
+.wird-mushaf-frame .wird-mushaf-surah{font-size:calc(29px*var(--mushaf-zoom,1))!important}
+.wird-mushaf-wide .wird-mushaf{max-width:none!important;width:100%!important}
+@media(max-width:760px){
+ .wird-quran-page{padding-left:0!important;padding-right:0!important}
+ .wird-quran-head,.wird-quran-tools,.wird-reader-toolbar,.wird-audio-bar,.wird-source-note{margin-left:12px!important;margin-right:12px!important}
+ .wird-mushaf{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important}
+ .wird-mushaf-frame{width:100%;min-height:75vh;padding:23px 17px 16px;border-left:0;border-right:0;border-radius:0}
+ .wird-mushaf-wide .wird-mushaf-frame{min-height:85vh}
+ .wird-mushaf-zoom{gap:7px}
+ .wird-audio-modes{width:100%;display:grid;grid-template-columns:1fr 1fr}
+ .wird-audio-modes button{padding:10px 8px}
+ .wird-play-audio{min-width:56px!important}
+}
+
+/* Fast page-turn transition: compositor-friendly, no 3D or layout animation. */
+@keyframes wirdPageTurnNext{from{opacity:.78;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+@keyframes wirdPageTurnPrev{from{opacity:.78;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+.wird-page-turn-next{animation:wirdPageTurnNext .16s ease-out both}
+.wird-page-turn-prev{animation:wirdPageTurnPrev .16s ease-out both}
+@media(prefers-reduced-motion:reduce){.wird-page-turn-next,.wird-page-turn-prev{animation:none!important}}
+#wird-mushaf-exit{border-color:var(--mushaf-border);background:var(--mushaf-bg);color:var(--mushaf-ink);padding:0 11px;font-size:12px}
+#wird-mushaf-exit[hidden]{display:none!important}
+/* Immersive reader: browser fullscreen where supported, fixed-viewport fallback otherwise. */
+#wird-quran-page.wird-mushaf-wide{position:fixed!important;inset:0!important;z-index:2147483000!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important;background:var(--mushaf-bg)!important;display:block!important}
+#wird-quran-page.wird-mushaf-wide .wird-quran-head,
+#wird-quran-page.wird-mushaf-wide .wird-quran-tools,
+#wird-quran-page.wird-mushaf-wide .wird-reader-toolbar,
+#wird-quran-page.wird-mushaf-wide .wird-audio-bar,
+#wird-quran-page.wird-mushaf-wide .wird-source-note{display:none!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch;background:var(--mushaf-bg)!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-frame{box-sizing:border-box;width:100%!important;min-height:100%!important;min-height:100dvh!important;height:auto!important;margin:0!important;padding:calc(env(safe-area-inset-top) + 58px) 17px calc(env(safe-area-inset-bottom) + 18px)!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-zoom{position:fixed;z-index:4;top:env(safe-area-inset-top);left:0;right:0;padding:9px 12px;background:color-mix(in srgb,var(--mushaf-bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--mushaf-border)}
+#wird-quran-page.wird-mushaf-wide .wird-verses{padding-bottom:24px}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-footer{position:sticky;bottom:0;background:var(--mushaf-bg);padding:12px 0 max(12px,env(safe-area-inset-bottom));}
+html:has(#wird-quran-page.wird-mushaf-wide),body:has(#wird-quran-page.wird-mushaf-wide){overflow:hidden!important}
+@media(max-width:760px){#wird-quran-page.wird-mushaf-wide .wird-mushaf-frame{padding-left:14px!important;padding-right:14px!important}}
+
+/* Reader correction: exact circular play control and immersive viewport. */
+#wird-play-audio.wird-play-audio{box-sizing:border-box!important;width:64px!important;height:64px!important;min-width:64px!important;max-width:64px!important;flex:0 0 64px!important;aspect-ratio:1/1!important;padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;line-height:0!important;overflow:hidden!important;transform:none!important;box-shadow:none!important}
+#wird-play-audio .play-mark{width:0!important;height:0!important;display:block!important;margin:0 0 0 4px!important;border-top:10px solid transparent!important;border-bottom:10px solid transparent!important;border-left:15px solid currentColor!important}
+#wird-play-audio .pause-mark{display:block!important;width:16px!important;height:20px!important;border-left:5px solid currentColor!important;border-right:5px solid currentColor!important}
+#wird-play-audio span{font-size:0!important;line-height:0!important}
+#wird-mushaf-wide{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:104px!important;height:36px!important;padding:0 12px!important;border:1px solid var(--mushaf-border)!important;border-radius:7px!important;background:transparent!important;color:var(--mushaf-ink)!important;font-size:12px!important;white-space:nowrap!important;visibility:visible!important;opacity:1!important}
+#wird-quran-page.wird-mushaf-wide{position:fixed!important;inset:0!important;z-index:2147483640!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;display:block!important;background:var(--mushaf-bg)!important}
+#wird-quran-page.wird-mushaf-wide .wird-quran-head,#wird-quran-page.wird-mushaf-wide .wird-quran-tools,#wird-quran-page.wird-mushaf-wide .wird-reader-toolbar,#wird-quran-page.wird-mushaf-wide .wird-audio-bar,#wird-quran-page.wird-mushaf-wide .wird-source-note{display:none!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf{position:absolute!important;inset:0!important;width:100vw!important;height:100%!important;max-width:none!important;margin:0!important;padding:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch;background:var(--mushaf-bg)!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-frame{box-sizing:border-box!important;width:100%!important;min-height:100%!important;min-height:100dvh!important;height:auto!important;margin:0!important;padding:calc(env(safe-area-inset-top) + 62px) 16px calc(env(safe-area-inset-bottom) + 76px)!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-zoom{position:fixed!important;z-index:2147483642!important;top:env(safe-area-inset-top)!important;left:0!important;right:0!important;display:flex!important;justify-content:center!important;gap:10px!important;padding:8px 10px!important;background:var(--mushaf-bg)!important;border:0!important;border-bottom:1px solid var(--mushaf-border)!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-footer{position:fixed!important;z-index:2147483642!important;left:0!important;right:0!important;bottom:0!important;display:flex!important;justify-content:space-between!important;align-items:center!important;padding:10px 16px max(10px,env(safe-area-inset-bottom))!important;background:var(--mushaf-bg)!important;border-top:1px solid var(--mushaf-border)!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-footer button{min-width:76px!important;min-height:38px!important;border:1px solid var(--mushaf-border)!important;border-radius:7px!important;background:transparent!important;color:var(--mushaf-ink)!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-footer span{color:var(--mushaf-muted)!important;font-size:12px!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-frame .wird-ayah-text{font-size:calc(28px * var(--mushaf-zoom,1))!important;line-height:2.15!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-frame .wird-mushaf-surah{font-size:calc(29px * var(--mushaf-zoom,1))!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-top{display:none!important}
+html:has(#wird-quran-page.wird-mushaf-wide),body:has(#wird-quran-page.wird-mushaf-wide){overflow:hidden!important;height:100%!important}
+@media(max-width:760px){#wird-play-audio.wird-play-audio{width:60px!important;height:60px!important;min-width:60px!important;max-width:60px!important;flex-basis:60px!important}#wird-quran-page.wird-mushaf-wide .wird-mushaf-frame{padding-left:12px!important;padding-right:12px!important}#wird-quran-page.wird-mushaf-wide .wird-mushaf-frame .wird-ayah-text{font-size:calc(25px * var(--mushaf-zoom,1))!important}}
+
+/* Page-by-page Mushaf: inline ayah flow, no vertical scrolling in reader mode. */
+.wird-mushaf-frame .wird-verses{display:block!important;direction:rtl!important;text-align:justify!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important}
+.wird-mushaf-frame .wird-ayah-wrap{display:inline!important;white-space:normal!important}
+.wird-mushaf-frame .wird-ayah-text{display:inline!important;width:auto!important;max-width:none!important;min-width:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-family:"Amiri","Noto Naskh Arabic",serif!important;white-space:normal!important;line-height:inherit!important;cursor:pointer}
+.wird-mushaf-frame .wird-ayah-text.is-playing{background:color-mix(in srgb,var(--mushaf-accent) 20%,transparent)!important;box-shadow:none!important;border-radius:4px!important}
+.wird-mushaf-frame .wird-ayah-num{display:inline!important;font-size:.62em!important;white-space:nowrap!important;vertical-align:middle!important}
+#wird-play-audio.wird-play-audio{width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important;flex:0 0 44px!important;aspect-ratio:1/1!important;border-radius:50%!important;padding:0!important;display:grid!important;place-items:center!important;box-sizing:border-box!important}
+#wird-play-audio .play-mark{margin-left:3px!important;border-top:7px solid transparent!important;border-bottom:7px solid transparent!important;border-left:11px solid currentColor!important}
+#wird-play-audio .pause-mark{width:13px!important;height:16px!important;border-left-width:4px!important;border-right-width:4px!important}
+.wird-player-current{max-width:110px!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:12px!important}
+.wird-audio-controls{display:flex!important;align-items:center!important;gap:9px!important}
+.wird-player-top>button:not(.wird-play-audio){width:36px!important;height:36px!important;min-width:36px!important;border-radius:50%!important;padding:0!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf{overflow:hidden!important;height:100dvh!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-frame{display:flex!important;flex-direction:column!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;padding:calc(env(safe-area-inset-top) + 58px) 14px calc(env(safe-area-inset-bottom) + 68px)!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-top{display:none!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-surah{flex:0 0 auto!important;margin:5px 0 0!important;font-size:clamp(18px,calc(23px * var(--mushaf-zoom,1)),30px)!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-meta{flex:0 0 auto!important;margin:0 0 5px!important;font-size:11px!important}
+#wird-quran-page.wird-mushaf-wide .wird-verses{flex:1 1 auto!important;min-height:0!important;height:auto!important;overflow:hidden!important;direction:rtl!important;text-align:justify!important;font-size:var(--mushaf-font-size,calc(25px * var(--mushaf-zoom,1)))!important;line-height:var(--mushaf-line-height,1.8)!important;white-space:normal!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-footer{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:2147483642!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-zoom{position:fixed!important;top:env(safe-area-inset-top)!important;left:0!important;right:0!important;z-index:2147483642!important}
+#wird-quran-page.wird-mushaf-wide .wird-ayah-text{display:inline!important;font-size:inherit!important;line-height:inherit!important}
+html:has(#wird-quran-page.wird-mushaf-wide),body:has(#wird-quran-page.wird-mushaf-wide){overflow:hidden!important;height:100%!important}
+@media(max-width:760px){#wird-play-audio.wird-play-audio{width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;flex-basis:42px!important}#wird-quran-page.wird-mushaf-wide .wird-mushaf-frame{padding-left:12px!important;padding-right:12px!important}}
+
+/* High-contrast play/pause glyphs: never inherit the button's background color. */
+#wird-play-audio.wird-play-audio{background:#8fcbe7!important;color:#102235!important;border:1px solid rgba(255,255,255,.38)!important}
+#wird-play-audio.wird-play-audio .play-mark{border-left-color:#102235!important}
+#wird-play-audio.wird-play-audio .pause-mark{border-left-color:#102235!important;border-right-color:#102235!important}
+#wird-play-audio.wird-play-audio.is-playing{background:#8fcbe7!important;color:#102235!important}
+#wird-play-audio.wird-play-audio:focus-visible{outline:2px solid #fff!important;outline-offset:3px!important}
+
+
+/* Compact, aligned surah + reciter controls. */
+.wird-quran-tools{grid-template-columns:minmax(0,1fr) minmax(170px,.72fr)!important;align-items:center!important}
+.wird-reciter-picker{display:grid!important;grid-template-columns:minmax(105px,.9fr) minmax(150px,1.1fr)!important;gap:7px!important;align-items:center!important;min-width:0!important}
+.wird-reciter-picker input,.wird-reciter-picker select{min-width:0!important;width:100%!important;height:43px!important;padding:9px 11px!important;border:1px solid var(--pt-line)!important;border-radius:10px!important;background:var(--pt-card)!important;color:var(--pt-ink)!important;font-size:12px!important}
+@media(max-width:760px){
+ .wird-quran-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important}
+ .wird-quran-tools>.wird-search-wrap,.wird-quran-tools>#wird-surah-select{grid-row:1}
+ .wird-reciter-picker{grid-column:1/-1;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important}
+ .wird-reciter-picker input,.wird-reciter-picker select{height:41px!important;font-size:11px!important}
+}
+/* Keep the full-surah player available inside immersive Mushaf mode. */
+#wird-quran-page.wird-mushaf-wide .wird-audio-bar{display:block!important;position:fixed!important;left:10px!important;right:10px!important;bottom:calc(58px + env(safe-area-inset-bottom))!important;z-index:2147483643!important;width:auto!important;max-width:none!important;margin:0!important;padding:7px 10px!important;border:1px solid var(--mushaf-border)!important;border-radius:10px!important;background:color-mix(in srgb,var(--mushaf-bg) 96%,transparent)!important;box-shadow:0 2px 12px rgba(0,0,0,.18)!important;backdrop-filter:blur(8px)!important}
+#wird-quran-page.wird-mushaf-wide .wird-audio-head{display:none!important}
+#wird-quran-page.wird-mushaf-wide .wird-audio-modes{display:none!important}
+#wird-quran-page.wird-mushaf-wide .wird-player{display:grid!important;grid-template-columns:1fr;gap:4px!important}
+#wird-quran-page.wird-mushaf-wide .wird-player-top{justify-content:center!important;gap:18px!important}
+#wird-quran-page.wird-mushaf-wide .wird-player-current{display:none!important}
+#wird-quran-page.wird-mushaf-wide #wird-play-audio{width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;flex-basis:38px!important}
+#wird-quran-page.wird-mushaf-wide .wird-player-top>button:not(.wird-play-audio){width:32px!important;height:32px!important;min-width:32px!important}
+#wird-quran-page.wird-mushaf-wide .wird-player-seek{grid-template-columns:32px minmax(0,1fr) 32px!important;gap:6px!important;font-size:10px!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-frame{padding-bottom:calc(env(safe-area-inset-bottom) + 148px)!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-footer{bottom:0!important}
+
+
+/* Immersive reader v2: compact bottom dock, stable controls and readable states. */
+#wird-quran-page.wird-mushaf-wide .wird-audio-bar{
+ position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;
+ width:100vw!important;max-width:none!important;min-height:76px!important;box-sizing:border-box!important;
+ margin:0!important;padding:7px 12px calc(7px + env(safe-area-inset-bottom))!important;
+ border:0!important;border-top:1px solid var(--mushaf-border)!important;border-radius:0!important;
+ background:#101b2c!important;color:#f4f7fb!important;box-shadow:0 -5px 18px rgba(0,0,0,.28)!important;
+ backdrop-filter:blur(12px)!important;z-index:2147483645!important;
+}
+#wird-quran-page.wird-mushaf-wide .wird-audio-head{display:none!important}
+#wird-quran-page.wird-mushaf-wide .wird-audio-modes{display:none!important}
+#wird-quran-page.wird-mushaf-wide .wird-player{display:grid!important;grid-template-columns:1fr;gap:4px!important;width:100%!important}
+#wird-quran-page.wird-mushaf-wide .wird-player-top{display:flex!important;justify-content:center!important;align-items:center!important;gap:20px!important}
+#wird-quran-page.wird-mushaf-wide #wird-play-audio{width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;flex:0 0 42px!important;background:#8fcbe7!important;color:#102235!important;border:0!important;border-radius:50%!important;box-shadow:0 2px 7px rgba(0,0,0,.24)!important}
+#wird-quran-page.wird-mushaf-wide #wird-play-audio .play-mark{border-left-color:#102235!important}
+#wird-quran-page.wird-mushaf-wide #wird-play-audio .pause-mark{border-left-color:#102235!important;border-right-color:#102235!important}
+#wird-quran-page.wird-mushaf-wide .wird-player-top>button:not(.wird-play-audio){width:36px!important;height:36px!important;min-width:36px!important;border-radius:50%!important;background:#1b2c42!important;color:#f4f7fb!important;border:1px solid #40536c!important;font-size:16px!important}
+#wird-quran-page.wird-mushaf-wide .wird-player-seek{display:grid!important;grid-template-columns:34px minmax(0,1fr) 34px!important;gap:8px!important;color:#d6dfeb!important;font-size:10px!important}
+#wird-quran-page.wird-mushaf-wide #wird-audio-seek{height:4px!important;accent-color:#8fcbe7!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-frame{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-footer{position:fixed!important;left:0!important;right:0!important;bottom:calc(82px + env(safe-area-inset-bottom))!important;z-index:2147483644!important;background:color-mix(in srgb,var(--mushaf-bg) 94%,transparent)!important;padding:5px 12px!important;border-top:1px solid var(--mushaf-border)!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-footer button{min-width:66px!important;min-height:32px!important;border-radius:8px!important;background:#18283b!important;color:#eef4fa!important;border:1px solid #43566e!important;font-size:12px!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-zoom{background:color-mix(in srgb,var(--mushaf-bg) 94%,transparent)!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-zoom button{border-radius:8px!important;background:#18283b!important;color:#eef4fa!important;border:1px solid #43566e!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-zoom #wird-mushaf-wide{display:none!important}
+#wird-quran-page.wird-mushaf-wide #wird-mushaf-exit{display:inline-flex!important;min-width:70px!important;background:#18283b!important;color:#eef4fa!important;border:1px solid #43566e!important}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-footer{bottom:calc(82px + env(safe-area-inset-bottom))!important}
+@media(max-width:760px){
+ #wird-quran-page.wird-mushaf-wide .wird-audio-bar{min-height:78px!important;padding-left:12px!important;padding-right:12px!important}
+ #wird-quran-page.wird-mushaf-wide .wird-mushaf-frame{padding-bottom:calc(126px + env(safe-area-inset-bottom))!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #wird-quran-page.wird-mushaf-wide .wird-audio-bar,
+ #wird-quran-page.wird-mushaf-wide .wird-player-top button{transition:none!important}
+}
+
+/* Accurate verse marker during synced full-surah playback. */
+#wird-quran-page .wird-ayah-text.is-playing{background:rgba(143,203,231,.22)!important;color:var(--mushaf-ink)!important;border-radius:5px!important;box-shadow:inset 0 -2px 0 #8fcbe7!important;transition:background-color .12s ease!important}
+@media(prefers-reduced-motion:reduce){#wird-quran-page .wird-ayah-text.is-playing{transition:none!important}}
+
+
+/* Player sits above the Mushaf in normal mode. */
+#wird-quran-page:not(.wird-mushaf-wide) .wird-audio-bar{
+ position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;
+ margin:10px 0 14px!important;border-radius:12px!important;
+}
+/* In immersive mode keep only the compact audio dock at the bottom. */
+#wird-quran-page.wird-mushaf-wide .wird-audio-bar{
+ position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;
+ width:100vw!important;max-width:none!important;min-height:74px!important;
+ margin:0!important;padding:6px 12px calc(6px + env(safe-area-inset-bottom))!important;
+ border-radius:0!important;border:0!important;border-top:1px solid #34475d!important;
+ background:#101b2c!important;color:#f4f7fb!important;z-index:2147483646!important;
+}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-frame{
+ padding-bottom:calc(158px + env(safe-area-inset-bottom))!important;
+}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-footer{
+ position:fixed!important;left:0!important;right:0!important;
+ bottom:calc(82px + env(safe-area-inset-bottom))!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:14px!important;padding:7px 16px!important;z-index:2147483645!important;
+ background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--mushaf-bg) 96%,transparent) 25%)!important;
+ border:0!important;
+}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-footer button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:48px!important;height:42px!important;min-width:48px!important;min-height:42px!important;
+ padding:0!important;border-radius:13px!important;font-size:30px!important;line-height:1!important;
+ font-family:Arial,sans-serif!important;font-weight:400!important;
+ background:#172a40!important;color:#eaf4fc!important;border:1px solid #526a83!important;
+ box-shadow:0 3px 10px rgba(0,0,0,.25)!important;
+}
+#wird-quran-page.wird-mushaf-wide .wird-mushaf-footer button:disabled{opacity:.35!important}
+#wird-quran-page.wird-mushaf-wide #wird-page-number{
+ padding:5px 12px!important;border-radius:9px!important;background:rgba(20,36,54,.75)!important;
+ color:var(--mushaf-ink)!important;font-size:13px!important
+}
+@media(max-width:760px){
+ #wird-quran-page:not(.wird-mushaf-wide) .wird-audio-bar{margin:8px 0 12px!important}
+ #wird-quran-page.wird-mushaf-wide .wird-audio-bar{min-height:72px!important}
+ #wird-quran-page.wird-mushaf-wide .wird-mushaf-frame{padding-bottom:calc(154px + env(safe-area-inset-bottom))!important}
+ #wird-quran-page.wird-mushaf-wide .wird-mushaf-footer{bottom:calc(78px + env(safe-area-inset-bottom))!important}
+}
+
+
+/* High-contrast play / pause states in both normal and fullscreen layouts. */
+#wird-quran-page #wird-play-audio{
+ background:#087f8c!important;
+ color:#ffffff!important;
+ border:2px solid #b8f0f2!important;
+ box-shadow:0 3px 12px rgba(0,0,0,.32),0 0 0 3px rgba(8,127,140,.18)!important;
+}
+#wird-quran-page #wird-play-audio .play-mark{
+ border-top-color:transparent!important;
+ border-bottom-color:transparent!important;
+ border-left-color:#ffffff!important;
+}
+#wird-quran-page #wird-play-audio .pause-mark{
+ border-left-color:#ffffff!important;
+ border-right-color:#ffffff!important;
+}
+#wird-quran-page #wird-play-audio.is-playing{
+ background:#d18a24!important;
+ color:#171b22!important;
+ border-color:#ffe0a3!important;
+ box-shadow:0 3px 12px rgba(0,0,0,.32),0 0 0 3px rgba(209,138,36,.18)!important;
+}
+#wird-quran-page #wird-play-audio.is-playing .pause-mark{
+ border-left-color:#171b22!important;
+ border-right-color:#171b22!important;
+}
+#wird-quran-page #wird-play-audio:focus-visible{
+ outline:3px solid #ffffff!important;
+ outline-offset:3px!important;
+}
+#wird-quran-page.wird-mushaf-wide #wird-play-audio{
+ width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;flex:0 0 42px!important;
+ border-radius:50%!important;
+}
+
+/* Arabic Mushaf navigation: next page on the left, previous on the right. */
+#wird-quran-page .wird-mushaf-footer{direction:ltr!important}
+#wird-quran-page .wird-mushaf-footer #wird-page-next{order:0!important}
+#wird-quran-page .wird-mushaf-footer #wird-page-number{order:1!important;direction:rtl!important}
+#wird-quran-page .wird-mushaf-footer #wird-page-prev{order:2!important}
+
+
+/* Force the idle Play icon to remain visible above every inherited button rule. */
+html body #wird-quran-page #wird-play-audio .play-mark,
+html body #wird-quran-page.wird-mushaf-wide #wird-play-audio .play-mark{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:0!important;height:0!important;min-width:0!important;min-height:0!important;
+ margin:0 0 0 4px!important;padding:0!important;
+ border-top:9px solid transparent!important;
+ border-bottom:9px solid transparent!important;
+ border-left:14px solid #ffffff!important;
+ border-right:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ transform:translateX(1px)!important;
+}
+html body #wird-quran-page #wird-play-audio .pause-mark,
+html body #wird-quran-page.wird-mushaf-wide #wird-play-audio .pause-mark{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:15px!important;height:18px!important;margin:0!important;padding:0!important;
+ border-left:4px solid #ffffff!important;border-right:4px solid #ffffff!important;
+ border-top:0!important;border-bottom:0!important;background:transparent!important;
+}
+html body #wird-quran-page #wird-play-audio.is-playing .pause-mark,
+html body #wird-quran-page.wird-mushaf-wide #wird-play-audio.is-playing .pause-mark{
+ border-left-color:#171b22!important;border-right-color:#171b22!important;
+}
+
+/* RTL page-turn direction: next page enters from the left, previous from the right. */
+#wird-quran-page .wird-mushaf-footer{direction:ltr!important;flex-direction:row!important}
+#wird-quran-page .wird-mushaf-footer #wird-page-next{order:0!important}
+#wird-quran-page .wird-mushaf-footer #wird-page-number{order:1!important}
+#wird-quran-page .wird-mushaf-footer #wird-page-prev{order:2!important}

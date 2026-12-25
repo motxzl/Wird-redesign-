@@ -1,0 +1,714 @@
+/* Custom Styles for PrayerTimes */
+
+:root {
+    --install-translate-y: -18px;
+}
+
+/* Glassmorphism effects */
+.glass {
+    backdrop-filter: blur(16px) saturate(180%);
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Prayer card animations */
+.prayer-card {
+    transition: all 0.3s ease;
+}
+
+.prayer-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.1);
+}
+
+.prayer-card.current {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.1));
+    border-color: rgba(16, 185, 129, 0.4);
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+}
+
+.prayer-card.active {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.1));
+    border-color: rgba(16, 185, 129, 0.4);
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+}
+
+.app-logo-image {
+    filter: drop-shadow(0 14px 24px rgba(4, 120, 87, 0.25));
+}
+
+.install-cta {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(var(--install-translate-y)) scale(0.96);
+}
+
+.install-cta.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+/* Loading animation */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.loading-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Countdown animation */
+@keyframes countdown-pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+.countdown-active {
+    animation: countdown-pulse 1s ease-in-out infinite;
+}
+
+/* Islamic patterns (subtle background) */
+.islamic-pattern {
+    background-image:
+        radial-gradient(circle at 25% 25%, rgba(16, 185, 129, 0.05) 2px, transparent 2px),
+        radial-gradient(circle at 75% 75%, rgba(16, 185, 129, 0.05) 2px, transparent 2px);
+    background-size: 20px 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .prayer-card {
+        padding: 1rem;
+    }
+
+    .text-4xl {
+        font-size: 2.5rem;
+    }
+
+    .hero-brand {
+        gap: 0.9rem;
+    }
+
+    .logo-mark {
+        width: 4.5rem;
+        height: 4.5rem;
+        border-radius: 1.5rem;
+    }
+
+    .app-logo-image {
+        width: 2.7rem;
+        height: 2.7rem;
+    }
+
+    .hero-brand-copy {
+        max-width: 16rem;
+    }
+
+    .install-cta {
+        left: 1rem;
+        right: 1rem;
+        top: auto !important;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5rem);
+        justify-content: center;
+        min-height: 3.5rem;
+        border-radius: 1.25rem;
+        box-shadow: 0 18px 40px rgba(2, 6, 23, 0.32);
+    }
+
+    #mobile-reminder-card {
+        box-shadow: 0 18px 38px rgba(4, 120, 87, 0.18);
+    }
+}
+
+/* Arabic font support */
+.arabic-text {
+    font-family: 'Amiri', serif;
+    direction: rtl;
+}
+
+/* Focused theme transitions — avoid animating every node */
+body,
+button,
+a,
+input,
+select,
+textarea,
+.prayer-card,
+.glass,
+#next-prayer-card,
+#location-settings,
+#bottom-nav-shell,
+.nav-tab {
+    transition:
+        background-color 220ms ease,
+        color 180ms ease,
+        border-color 220ms ease,
+        box-shadow 240ms ease,
+        opacity 220ms ease,
+        transform 240ms cubic-bezier(.2,.75,.25,1);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(16, 185, 129, 0.3);
+    border-radius: 4px;
+}
+
+/* Datalist styling for better appearance */
+input[list] {
+    position: relative;
+}
+
+input[list]::-webkit-calendar-picker-indicator {
+    display: none;
+}
+
+datalist {
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+datalist option {
+    padding: 8px 12px;
+    color: white;
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+datalist option:hover {
+    background: rgba(16, 185, 129, 0.2);
+}
+
+#city-suggestion-list {
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    overscroll-behavior: contain;
+}
+
+#city-suggestion-list li {
+    cursor: pointer;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(16, 185, 129, 0.5);
+}
+
+/* Focus styles for accessibility */
+button:focus,
+input:focus,
+select:focus {
+    outline: 2px solid #10b981;
+    outline-offset: 2px;
+}
+
+/* Loading states */
+.loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.1), transparent);
+    animation: loading-shimmer 1.5s infinite;
+}
+
+@keyframes loading-shimmer {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* Error states */
+.error {
+    border-color: #ef4444 !important;
+    background-color: rgba(239, 68, 68, 0.1) !important;
+}
+
+/* Success states */
+.success {
+    border-color: #10b981 !important;
+    background-color: rgba(16, 185, 129, 0.1) !important;
+}
+
+/* Light Mode Styles */
+body:not(.dark) {
+    background: linear-gradient(135deg, #f0fdf4, #e2e8f0, #f8fafc) !important;
+    color: #0f172a;
+}
+
+body.light {
+    color-scheme: light;
+}
+
+/* Force all text to be dark in light mode */
+body:not(.dark),
+body:not(.dark) * {
+    color: inherit;
+}
+
+/* Base text colors for light mode */
+body:not(.dark) .text-white,
+body:not(.dark) .text-slate-100,
+body:not(.dark) .text-slate-50 {
+    color: #0f172a !important;
+}
+
+body:not(.dark) .text-slate-200 {
+    color: #1e293b !important;
+}
+
+body:not(.dark) .text-slate-300 {
+    color: #334155 !important;
+}
+
+body:not(.dark) .text-slate-400 {
+    color: #475569 !important;
+}
+
+body:not(.dark) .text-slate-500 {
+    color: #64748b !important;
+}
+
+body:not(.dark) .text-emerald-300 {
+    color: #047857 !important;
+}
+
+body:not(.dark) .text-emerald-400 {
+    color: #059669 !important;
+}
+
+/* Keep green accent color readable on light bg */
+body:not(.dark) .text-islamic-green {
+    color: #047857 !important;
+}
+
+/* Card and panel backgrounds */
+body:not(.dark) .bg-white\/5,
+body:not(.dark) .bg-white\/10 {
+    background-color: rgba(255, 255, 255, 0.85) !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+body:not(.dark) .glass {
+    background-color: rgba(255, 255, 255, 0.85) !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+body:not(.dark) .bg-slate-800\/30,
+body:not(.dark) .bg-slate-800\/40,
+body:not(.dark) .bg-slate-800\/50,
+body:not(.dark) .bg-slate-800\/60 {
+    background-color: rgba(226, 232, 240, 0.7) !important;
+    border-color: #cbd5e1 !important;
+}
+
+body:not(.dark) .bg-slate-700\/50 {
+    background-color: rgba(203, 213, 225, 0.7) !important;
+}
+
+body:not(.dark) .bg-slate-700 {
+    background-color: #cbd5e1 !important;
+}
+
+body:not(.dark) .bg-slate-900\/95 {
+    background-color: rgba(248, 250, 252, 0.98) !important;
+}
+
+body:not(.dark) .bg-slate-900\/30 {
+    background-color: rgba(248, 250, 252, 0.92) !important;
+}
+
+body:not(.dark) #next-prayer-card,
+body:not(.dark) #location-settings,
+body:not(.dark) #city-suggestion-list,
+body:not(.dark) #theme-toggle,
+body:not(.dark) #manual-location {
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08) !important;
+}
+
+body:not(.dark) #next-prayer-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(236, 253, 245, 0.92)) !important;
+    border-color: rgba(5, 150, 105, 0.18) !important;
+}
+
+body:not(.dark) #theme-toggle,
+body:not(.dark) #manual-location,
+body:not(.dark) #location-toggle {
+    background-color: rgba(226, 232, 240, 0.88) !important;
+    color: #0f172a !important;
+}
+
+body:not(.dark) #theme-toggle:hover,
+body:not(.dark) #manual-location:hover,
+body:not(.dark) #location-toggle:hover {
+    background-color: rgba(203, 213, 225, 0.95) !important;
+}
+
+/* Notification controls in light mode */
+body:not(.dark) #notif-row {
+    background-color: rgba(226, 232, 240, 0.75) !important;
+    border-color: #cbd5e1 !important;
+}
+
+body:not(.dark) #notif-row:hover,
+body:not(.dark) .hover\:bg-slate-800\/45:hover {
+    background-color: rgba(203, 213, 225, 0.95) !important;
+}
+
+body:not(.dark) #notif-track {
+    background-color: #cbd5e1 !important;
+}
+
+body:not(.dark) #notif-track::after,
+body:not(.dark) #notif-sound-track::after {
+    background-color: #ffffff !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.28) !important;
+}
+
+body:not(.dark) #notif-track[data-on="true"],
+body:not(.dark) #notif-sound-track[data-on="true"] {
+    background-color: #10b981 !important;
+}
+
+body:not(.dark) #notif-sound-track {
+    background-color: #cbd5e1 !important;
+}
+
+body:not(.dark) #alerts-status-pill {
+    border-color: rgba(148, 163, 184, 0.45) !important;
+    background-color: rgba(241, 245, 249, 0.95) !important;
+    color: #334155 !important;
+}
+
+body:not(.dark) #alerts-status-pill.text-emerald-300 {
+    border-color: rgba(16, 185, 129, 0.28) !important;
+    background-color: rgba(16, 185, 129, 0.12) !important;
+    color: #047857 !important;
+}
+
+/* Prayer cards */
+body:not(.dark) .prayer-card {
+    background-color: rgba(255, 255, 255, 0.85) !important;
+    border-color: rgba(0,0,0,0.08) !important;
+}
+
+body:not(.dark) .prayer-card:hover {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+body:not(.dark) .prayer-card.current {
+    background: linear-gradient(135deg, rgba(5, 150, 105, 0.15), rgba(5, 150, 105, 0.08)) !important;
+    border-color: rgba(5, 150, 105, 0.5) !important;
+}
+
+body:not(.dark) .prayer-card.active {
+    background: linear-gradient(135deg, rgba(5, 150, 105, 0.15), rgba(5, 150, 105, 0.08)) !important;
+    border-color: rgba(5, 150, 105, 0.5) !important;
+}
+
+/* Loading screen in light mode */
+body:not(.dark) #loading {
+    background: linear-gradient(135deg, #f0fdf4, #e2e8f0, #f8fafc) !important;
+}
+
+/* Inputs and selects */
+body:not(.dark) input,
+body:not(.dark) select {
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    border-color: #94a3b8 !important;
+    color: #0f172a !important;
+}
+
+body:not(.dark) input::placeholder {
+    color: #64748b !important;
+}
+
+body:not(.dark) select option {
+    background-color: #ffffff;
+    color: #0f172a;
+}
+
+/* Borders */
+body:not(.dark) .border-white\/10 {
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+body:not(.dark) .border-slate-700\/50,
+body:not(.dark) .border-slate-600,
+body:not(.dark) .border-slate-600\/40 {
+    border-color: #cbd5e1 !important;
+}
+
+/* Countdown/next prayer section */
+body:not(.dark) .font-mono {
+    color: #0f172a !important;
+}
+
+/* Debug info panel */
+body:not(.dark) .text-slate-500.font-mono {
+    color: #475569 !important;
+}
+
+/* Buttons */
+body:not(.dark) .bg-slate-600,
+body:not(.dark) .hover\:bg-slate-500:hover {
+    background-color: #e2e8f0 !important;
+    color: #0f172a !important;
+}
+
+/* Datalist */
+body:not(.dark) datalist {
+    background: rgba(255, 255, 255, 0.98);
+    border-color: #cbd5e1;
+}
+
+body:not(.dark) datalist option {
+    color: #1e293b;
+    border-bottom-color: rgba(0, 0, 0, 0.1);
+}
+
+body:not(.dark) datalist option:hover {
+    background: rgba(5, 150, 105, 0.1);
+}
+
+/* City suggestion list */
+body:not(.dark) #city-suggestion-list {
+    background-color: rgba(255, 255, 255, 0.98) !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+}
+
+body:not(.dark) #city-suggestion-list li {
+    color: #0f172a !important;
+}
+
+body:not(.dark) #city-suggestion-list li:hover {
+    background-color: rgba(5, 150, 105, 0.1) !important;
+}
+
+/* Scrollbar in light mode */
+body:not(.dark) ::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+body:not(.dark) ::-webkit-scrollbar-thumb {
+    background: rgba(5, 150, 105, 0.3);
+}
+
+body:not(.dark) ::-webkit-scrollbar-thumb:hover {
+    background: rgba(5, 150, 105, 0.5);
+}
+
+/* Qibla compass in light mode */
+body:not(.dark) .text-slate-400.font-bold {
+    color: #334155 !important;
+}
+
+body:not(.dark) #qibla-direction,
+body:not(.dark) #current-time,
+body:not(.dark) #countdown {
+    color: #0f172a !important;
+}
+
+body:not(.dark) #qibla-needle .bg-gradient-to-b {
+    box-shadow: 0 0 14px rgba(5, 150, 105, 0.45) !important;
+}
+
+body:not(.dark) #bottom-nav-shell {
+    background: rgba(255, 255, 255, 0.88) !important;
+    border-color: rgba(148, 163, 184, 0.45) !important;
+    box-shadow: 0 16px 38px rgba(15, 23, 42, 0.12) !important;
+}
+
+body:not(.dark) .nav-tab {
+    color: #475569 !important;
+}
+
+body:not(.dark) .nav-tab:hover,
+body:not(.dark) .nav-tab[aria-current="page"] {
+    color: #047857 !important;
+}
+
+body:not(.dark) .install-cta {
+    box-shadow: 0 18px 42px rgba(5, 150, 105, 0.18) !important;
+}
+
+
+/* ─────────────────────────────────────────────
+   Motion system — subtle, purposeful and mobile-safe
+   ───────────────────────────────────────────── */
+:root {
+    --motion-ease: cubic-bezier(.2, .75, .25, 1);
+    --motion-fast: 160ms;
+    --motion-base: 240ms;
+    --motion-slow: 420ms;
+}
+
+/* Stagger the main content into view without shifting layout */
+@keyframes content-enter {
+    from { opacity: 0; transform: translate3d(0, 12px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+#main-content > header,
+#main-content > div,
+#main-content > section {
+    animation: content-enter 560ms var(--motion-ease) both;
+}
+
+#main-content > header { animation-delay: 40ms; }
+#main-content > div:nth-of-type(1) { animation-delay: 100ms; }
+#main-content > div:nth-of-type(2) { animation-delay: 150ms; }
+#main-content > div:nth-of-type(3) { animation-delay: 200ms; }
+
+/* Prayer cards: restrained lift on pointer devices, clean press feedback on touch */
+.prayer-card {
+    transition:
+        transform var(--motion-base) var(--motion-ease),
+        background-color 220ms ease,
+        border-color 220ms ease,
+        box-shadow 260ms ease;
+    will-change: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .prayer-card:hover {
+        transform: translate3d(0, -3px, 0);
+    }
+
+    button:not(:disabled):hover,
+    .nav-tab:hover {
+        transform: translateY(-1px);
+    }
+}
+
+button,
+[role="button"],
+.nav-tab {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+button:not(:disabled):active,
+[role="button"]:active,
+.nav-tab:active {
+    transform: scale(.975);
+    transition-duration: 90ms;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: .58;
+}
+
+/* Clear keyboard focus without adding a permanent outline */
+:focus-visible {
+    outline: 2px solid rgba(52, 211, 153, .9);
+    outline-offset: 3px;
+}
+
+/* Make the next-prayer panel feel responsive without a constant pulse */
+#countdown-section {
+    transition:
+        background 320ms ease,
+        border-color 260ms ease,
+        box-shadow 320ms ease,
+        transform 320ms var(--motion-ease);
+}
+
+#countdown {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+}
+
+/* Location and suggestion surfaces */
+#location-settings,
+#city-suggestion-list {
+    transform-origin: top center;
+}
+
+#city-suggestion-list li {
+    transition: background-color var(--motion-fast) ease, padding-inline 180ms ease;
+}
+
+#city-suggestion-list li:hover {
+    padding-inline-start: 1rem;
+}
+
+/* Bottom navigation: crisp state changes */
+#bottom-nav-shell {
+    transition: background-color 220ms ease, border-color 220ms ease, box-shadow 260ms ease;
+}
+
+.nav-tab {
+    transition: color 180ms ease, background-color 180ms ease, transform 180ms var(--motion-ease);
+}
+
+/* Respect system accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* Avoid hover movement on touch screens and keep content stable */
+@media (hover: none), (pointer: coarse) {
+    .prayer-card:hover {
+        transform: none;
+    }
+}
+
+@media (max-width: 640px) {
+    #main-content {
+        padding-top: max(1.25rem, env(safe-area-inset-top));
+    }
+
+    #countdown-section {
+        padding: 1.5rem 1.1rem;
+        border-radius: 1.5rem;
+    }
+
+    .prayer-card {
+        border-radius: 1.35rem;
+    }
+}
